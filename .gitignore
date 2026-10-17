@@ -1,0 +1,34 @@
+# Dependencies and Expo local state
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+
+# Environment files at every directory level; only templates are shared
+.env
+.env.*
+!.env.example
+
+# Generated native projects (Expo manages these)
+/android/
+/ios/
+
+# Local Supabase state
+supabase/.temp/
+supabase/.branches/
+
+# Credentials and signing material
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Logs and machine-specific files
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.tsbuildinfo

@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Sort2Save",
+    "slug": "sort2save",
+    "version": "0.1.0",
+    "scheme": "sort2save",
+    "platforms": ["ios", "android"],
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Sort2Save to photograph waste and scan bin QR codes.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ]
+    ]
+  }
+}
