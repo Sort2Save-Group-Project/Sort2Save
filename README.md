@@ -30,13 +30,112 @@ npm ci
 cp .env.example .env.local
 ```
 
-Fill in the public Supabase project URL and publishable key when a Supabase project exists. Dependencies are already installed on the lead developer's machine. Commit both `package.json` and `package-lock.json` whenever dependencies change; teammates use `npm ci` to install the locked versions.
+Fill in the public Supabase project URL and publishable key when a Supabase project exists. Commit both `package.json` and `package-lock.json` whenever dependencies change; teammates use `npm ci` to install the locked versions.
 
 ```sh
 npm run check:dependencies
 ```
 
 Once `App.js` has been implemented, use `npm start` for the Expo development server, `npm run ios` for an installed iOS simulator, or `npm run android` for an installed Android emulator/device. Native build tools and simulators are separate from npm dependencies. This scaffold does not install Xcode or Android Studio, create cloud accounts, or deploy anything.
+
+## Running the app
+
+Always be in the folder that contains `package.json` (for example `cd C:\Projects\Sort2Save` on Windows).
+
+```sh
+npx expo start              # shows a QR code, scan it with Expo Go
+npm run web                 # open in the browser
+npx expo start -c           # clear the cache (use if the phone shows an old version)
+npx expo start --tunnel     # use if the QR code won't connect (e.g. university Wi-Fi)
+```
+
+### Shortcuts while Expo is running
+
+| Key | Action |
+| --- | --- |
+| `r` | Reload the app |
+| `w` | Open in the browser |
+| `Ctrl + C` | Stop the server |
+
+### Install and fix
+
+```sh
+npm ci                      # install the exact locked versions after cloning
+npm install                 # only when you are deliberately adding or updating packages
+npx expo install --check    # fix package version mismatches
+npx expo-doctor             # check the project for problems
+```
+
+## Common problems
+
+- **"package.json does not exist":** you are in the wrong folder. `cd` into `Sort2Save` first.
+- **"expo is not recognized":** use `npx expo start`, not `expo start`.
+- **Port 8081 in use:** type `Y` to use 8082, or close old terminals.
+- **Phone shows the old app:** press `r`, then run `npx expo start -c`.
+- **Phone cannot connect:** the phone and PC must be on the same Wi-Fi, or use `npx expo start --tunnel`.
+- **Slow installs or sync errors:** keep the project out of OneDrive, because `node_modules` is huge.
+
+## Working with Git (quick reference)
+
+The full guide is in [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md). The short version:
+
+- **`main` is protected by convention.** Never commit or push directly to `main`. All work goes through a branch and a pull request (PR).
+- **One branch per task**, named `type/short-description`, for example `feature/camera-screen` or `fix/login-crash`.
+- **At least one teammate reviews** every PR before it is merged.
+- **Never commit secrets.** `.env.local` and `supabase/functions/.env.local` must stay untracked.
+- **Never commit `node_modules`.** It must be listed in `.gitignore`.
+
+### Everyday cycle
+
+```sh
+# 1. Start from the latest main
+git switch main
+git pull origin main
+
+# 2. Create your branch
+git switch -c feature/your-task
+
+# 3. Work, then check what changed
+git status
+git diff
+
+# 4. Stage and commit small, meaningful steps
+git add <files>
+git commit -m "feat: add camera permission screen"
+
+# 5. Push your branch (first push sets upstream)
+git push -u origin feature/your-task
+
+# 6. Open a pull request on GitHub into main
+```
+
+### Staying up to date
+
+```sh
+git fetch origin
+git switch feature/your-task
+git merge origin/main        # bring the latest main into your branch
+npm ci                       # if package-lock.json changed
+```
+
+### After your PR is merged
+
+```sh
+git switch main
+git pull origin main
+git branch -d feature/your-task
+```
+
+### Commit message prefixes
+
+| Prefix | Use for |
+| --- | --- |
+| `feat:` | A new feature |
+| `fix:` | A bug fix |
+| `docs:` | Documentation only |
+| `chore:` | Dependencies, config, tooling |
+| `refactor:` | Code change with no behaviour change |
+| `test:` | Adding or updating tests |
 
 ## Dependencies
 
@@ -72,6 +171,7 @@ supabase/
   migrations/        Future database schema changes
 docs/                Project and collaboration notes
 tests/               Future tests
+.github/             Pull request template
 ```
 
 Empty folders contain `.gitkeep` placeholders because Git tracks files rather than empty directories. They contain no implementation. Supabase folders reserve space only; local Supabase tooling/configuration and database services have not been initialized.
@@ -83,8 +183,6 @@ The root `.env.local` is ignored by Git. `.env.example` is the safe template tea
 An AI key must live on the backend, not inside the mobile app. `supabase/functions/.env.example` provides a backend-only template, with an ignored `.env.local` beside it. When local functions are implemented, explicitly pass that file to the Supabase CLI; production uses Supabase function secrets. No credentials are present and no API calls are implemented.
 
 The planned backend should classify images, validate the expected QR/bin category and award points once per disposal attempt. Points and redemption balances must be updated atomically on the server; the phone should not be allowed to assign itself points. These are future implementation requirements, not completed functionality.
-
-See [the Git guide](docs/GIT_WORKFLOW.md) for publishing this scaffold and working together.
 
 ## Scaffold verification
 
@@ -99,3 +197,4 @@ On 17 October 2026, npm audit reported 22 affected dependency entries (15 high, 
 - [Expo environment variables](https://docs.expo.dev/guides/environment-variables/)
 - [Supabase React Native authentication setup](https://supabase.com/docs/guides/auth/quickstarts/react-native)
 - [React Navigation setup](https://reactnavigation.org/docs/getting-started/)
+- [GitHub: about pull requests](https://docs.github.com/en/pull-requests)
