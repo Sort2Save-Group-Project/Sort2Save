@@ -27,7 +27,8 @@ After cloning:
 
 ```sh
 npm ci
-cp .env.example .env.local
+cp .env.example .env.local        # macOS/Linux
+Copy-Item .env.example .env.local  # Windows PowerShell
 ```
 
 Fill in the public Supabase project URL and publishable key when a Supabase project exists. Commit both `package.json` and `package-lock.json` whenever dependencies change; teammates use `npm ci` to install the locked versions.
@@ -118,6 +119,15 @@ git merge origin/main        # bring the latest main into your branch
 npm ci                       # if package-lock.json changed
 ```
 
+### Switching to an existing branch
+
+```sh
+git branch -a                  # list branches
+git switch feature/your-task   # no -c, because the branch already exists
+```
+
+`git switch -c` only creates new branches and fails if the name is taken.
+
 ### After your PR is merged
 
 ```sh
@@ -125,6 +135,10 @@ git switch main
 git pull origin main
 git branch -d feature/your-task
 ```
+
+### If something goes wrong
+
+Local `main` ahead of GitHub, push rejected, "branch already exists" and other common errors are covered in section 13 of [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md).
 
 ### Commit message prefixes
 
