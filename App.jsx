@@ -1,9 +1,13 @@
-import { View, Text } from 'react-native';
+//APP ENTRY
+
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import WelcomeScreen from "./src/screens/WelcomeScreen";
 
 export default function App() {
-    return(
-        <View>
-            <Text>Sort2Save</Text>
-        </View>
+    return (
+        <SafeAreaProvider>
+            <WelcomeScreen/>
+        </SafeAreaProvider>
+
     );
 }
