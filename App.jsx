@@ -1,4 +1,4 @@
-//APP ENTRY
+//APP ENTRY App function
 
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import WelcomeScreen from "./src/screens/WelcomeScreen";
