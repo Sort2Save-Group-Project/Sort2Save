@@ -24,9 +24,11 @@ const features = [
 
 // Welcome screen function to return JSX describing the interface
 
-export default function WelcomeScreen() {
+
+export default function WelcomeScreen({navigation}) {
+
   function handleGetStarted() {
-    Alert.alert('Get started', 'connect this button to sign up next');
+    navigation.navigate('SignUp');
   }
 
   function handleSignIn() {
