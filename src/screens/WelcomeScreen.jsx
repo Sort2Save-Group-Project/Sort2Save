@@ -1,7 +1,6 @@
 // IMPORTS
 
 import {
-  Alert,
   ImageBackground,
   Pressable,
   ScrollView,
@@ -32,7 +31,7 @@ export default function WelcomeScreen({navigation}) {
   }
 
   function handleSignIn() {
-    Alert.alert('Sign in', 'connect this link to sign in next');
+    navigation.navigate('Login');
   }
 
   return (
