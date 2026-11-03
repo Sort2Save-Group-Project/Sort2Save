@@ -64,7 +64,7 @@ export default function SignUpScreen({ navigation }) {
   }
 
   function handleLogIn() {
-    Alert.alert('Log in', 'connect this link to log in next');
+    navigation.navigate('Login');
   }
 
   function handleTerms() {
