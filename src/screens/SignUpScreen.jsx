@@ -55,8 +55,8 @@ export default function SignUpScreen({ navigation }) {
       return;
     }
 
-    // TODO: connect this to Supabase sign up (src/services) next
-    Alert.alert('Create account', 'connect this button to sign up next');
+    // TODO: call Supabase sign up here, and only go to Home if it succeeds
+navigation.reset({ index: 0, routes: [{ name: 'Home' }] });
   }
 
   function handleGoogle() {
@@ -248,6 +248,7 @@ export default function SignUpScreen({ navigation }) {
 }
 
 //STYLING BELOW
+// Sizes are kept small on purpose so the whole form fits on one phone screen.
 
 const styles = StyleSheet.create({
   background: {
@@ -263,9 +264,9 @@ const styles = StyleSheet.create({
   },
   content: {
     flexGrow: 1,
-    paddingHorizontal: 12,
-    paddingTop: 12,
-    paddingBottom: 16,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    paddingBottom: 12,
   },
   backButton: {
     width: 40,
@@ -274,7 +275,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.9)',
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: 4,
   },
   backIcon: {
     fontSize: 28,
@@ -283,16 +283,16 @@ const styles = StyleSheet.create({
   },
   spacer: {
     flexGrow: 1,
-    minHeight: 120,
+    minHeight: 8,
   },
   card: {
-    padding: 20,
-    borderRadius: 28,
+    padding: 16,
+    borderRadius: 24,
     backgroundColor: 'rgba(255, 255, 255, 0.95)',
   },
   title: {
-    fontSize: 28,
-    lineHeight: 34,
+    fontSize: 26,
+    lineHeight: 32,
     fontWeight: '700',
     textAlign: 'center',
   },
@@ -303,18 +303,18 @@ const styles = StyleSheet.create({
     color: '#10264D',
   },
   subtitle: {
-    marginTop: 4,
-    marginBottom: 20,
-    fontSize: 14,
-    lineHeight: 20,
+    marginTop: 2,
+    marginBottom: 12,
+    fontSize: 13,
+    lineHeight: 18,
     textAlign: 'center',
     color: '#52685F',
   },
   input: {
-    minHeight: 52,
-    marginBottom: 12,
+    minHeight: 46,
+    marginBottom: 8,
     paddingHorizontal: 16,
-    borderRadius: 16,
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: '#E0E8E3',
     backgroundColor: '#F4F7F5',
@@ -322,10 +322,10 @@ const styles = StyleSheet.create({
     color: '#18332A',
   },
   passwordRow: {
-    minHeight: 52,
-    marginBottom: 12,
+    minHeight: 46,
+    marginBottom: 8,
     paddingLeft: 16,
-    borderRadius: 16,
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: '#E0E8E3',
     backgroundColor: '#F4F7F5',
@@ -334,13 +334,13 @@ const styles = StyleSheet.create({
   },
   passwordInput: {
     flex: 1,
-    minHeight: 52,
+    minHeight: 46,
     fontSize: 15,
     color: '#18332A',
   },
   toggleButton: {
     minWidth: 52,
-    minHeight: 48,
+    minHeight: 46,
     paddingHorizontal: 12,
     alignItems: 'center',
     justifyContent: 'center',
@@ -351,13 +351,12 @@ const styles = StyleSheet.create({
     color: '#008F4C',
   },
   termsRow: {
-    marginTop: 4,
     flexDirection: 'row',
     alignItems: 'center',
   },
   checkboxHit: {
-    minWidth: 40,
-    minHeight: 40,
+    minWidth: 36,
+    minHeight: 36,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -385,7 +384,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 4,
     fontSize: 11,
-    lineHeight: 16,
+    lineHeight: 15,
     color: '#52685F',
   },
   termsLink: {
@@ -393,9 +392,9 @@ const styles = StyleSheet.create({
     color: '#008F4C',
   },
   primaryButton: {
-    marginTop: 12,
-    minHeight: 52,
-    paddingVertical: 12,
+    marginTop: 4,
+    minHeight: 50,
+    paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 14,
     backgroundColor: '#008F4C',
@@ -415,7 +414,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   dividerRow: {
-    marginVertical: 16,
+    marginVertical: 10,
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -431,7 +430,7 @@ const styles = StyleSheet.create({
     color: '#52685F',
   },
   googleButton: {
-    minHeight: 52,
+    minHeight: 48,
     paddingHorizontal: 18,
     borderRadius: 14,
     borderWidth: 1,
@@ -453,7 +452,7 @@ const styles = StyleSheet.create({
     color: '#10264D',
   },
   logInRow: {
-    marginTop: 12,
+    marginTop: 4,
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
@@ -465,7 +464,7 @@ const styles = StyleSheet.create({
   },
   logInButton: {
     minWidth: 48,
-    minHeight: 48,
+    minHeight: 44,
     paddingHorizontal: 6,
     alignItems: 'center',
     justifyContent: 'center',

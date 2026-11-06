@@ -55,8 +55,9 @@ export default function LoginScreen({ navigation }) {
       Alert.alert('Check your email', 'Please enter a valid email address.');
       return;
     }
-    // Replace this with the Supabase sign-in request when authentication is ready.
-    Alert.alert('Login not connected yet', 'This screen is a preview. You have not been signed in.');
+        // Replace this with the Supabase sign-in request when authentication is ready.
+    // Only go to Home once that request succeeds.
+    navigation.reset({ index: 0, routes: [{ name: 'Home' }] });
   }
 
   function handleForgotPassword() {
