@@ -27,7 +27,8 @@ After cloning:
 
 ```sh
 npm ci
-cp .env.example .env.local
+cp .env.example .env.local        # macOS/Linux
+Copy-Item .env.example .env.local  # Windows PowerShell
 ```
 
 Fill in the public Supabase project URL and publishable key when a Supabase project exists. Commit both `package.json` and `package-lock.json` whenever dependencies change; teammates use `npm ci` to install the locked versions.
@@ -66,6 +67,28 @@ npx expo install --check    # fix package version mismatches
 npx expo-doctor             # check the project for problems
 ```
 
+### Icons
+
+The bottom tab bar uses icons from `@expo/vector-icons`, and the login screen draws its graphics with `react-native-svg`. You do not download any icon files. Both are packages listed in `package.json`, so `npm ci` installs them for you after cloning.
+
+To add or repair them, always use the Expo command so the version matches the SDK:
+
+```sh
+npx expo install @expo/vector-icons
+npx expo install react-native-svg
+npx expo start -c           # restart with a clean cache afterwards
+```
+
+Use them in a screen like this:
+
+```jsx
+import { Ionicons } from '@expo/vector-icons';
+
+<Ionicons name="home-outline" size={24} color="#008F4C" />
+```
+
+Browse the available icon names at [icons.expo.fyi](https://icons.expo.fyi) (choose Ionicons).
+
 ## Common problems
 
 - **"package.json does not exist":** you are in the wrong folder. `cd` into `Sort2Save` first.
@@ -73,6 +96,8 @@ npx expo-doctor             # check the project for problems
 - **Port 8081 in use:** type `Y` to use 8082, or close old terminals.
 - **Phone shows the old app:** press `r`, then run `npx expo start -c`.
 - **Phone cannot connect:** the phone and PC must be on the same Wi-Fi, or use `npx expo start --tunnel`.
+- **"Unable to resolve @expo/vector-icons" or "react-native-svg":** run `npm ci`. If it is still missing, run `npx expo install @expo/vector-icons` (or `react-native-svg`), then `npx expo start -c`.
+- **Icons show as "?" or empty boxes:** run `npx expo install expo-font`, restart with `npx expo start -c`, then fully close and reopen Expo Go.
 - **Slow installs or sync errors:** keep the project out of OneDrive, because `node_modules` is huge.
 
 ## Working with Git (quick reference)
@@ -118,6 +143,15 @@ git merge origin/main        # bring the latest main into your branch
 npm ci                       # if package-lock.json changed
 ```
 
+### Switching to an existing branch
+
+```sh
+git branch -a                  # list branches
+git switch feature/your-task   # no -c, because the branch already exists
+```
+
+`git switch -c` only creates new branches and fails if the name is taken.
+
 ### After your PR is merged
 
 ```sh
@@ -125,6 +159,10 @@ git switch main
 git pull origin main
 git branch -d feature/your-task
 ```
+
+### If something goes wrong
+
+Local `main` ahead of GitHub, push rejected, "branch already exists" and other common errors are covered in section 13 of [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md).
 
 ### Commit message prefixes
 
@@ -146,6 +184,8 @@ git branch -d feature/your-task
 | Expo Status Bar | Control the mobile status bar |
 | React Navigation native stack and bottom tabs | Screen navigation |
 | React Native Screens and Safe Area Context | Native navigation and device inset support |
+| Expo Vector Icons | Icons in the bottom tab bar (`npx expo install @expo/vector-icons`) |
+| React Native SVG | Vector graphics such as the login screen logos (`npx expo install react-native-svg`) |
 | Supabase JavaScript client | Authentication, database, storage and function access |
 | AsyncStorage and React Native URL Polyfill | Supabase session persistence and URL support |
 
