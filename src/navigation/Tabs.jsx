@@ -3,12 +3,12 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import HomeScreen from '../screens/HomeScreen';
+import FindBins from '../screens/FindBins';
+import ScanStack from './ScanStack';
 import TabBar from './TabBar';
 
-// When each screen file has a real component in it, import it here
-// and use it in place of ComingSoon below, for example:
-// import FindBins from '../screens/FindBins';
-// import ScanDetailScreen from '../screens/ScanDetailScreen';
+// Rewards and Profile are being built by a teammate. When their screen files have a real
+// component in them, import them here and use them in place of ComingSoon below:
 // import RewardScreen from '../screens/RewardScreen';
 // import ProfileScreen from '../screens/ProfileScreen';
 
@@ -39,12 +39,12 @@ export default function Tabs() {
       screenOptions={{ headerShown: false }}
       tabBar={(props) => <TabBar {...props} />}
     >
-      <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Map" component={ComingSoon} />
-      <Tab.Screen name="Scan" component={ComingSoon} />
-      <Tab.Screen name="Rewards" component={ComingSoon} />
-      <Tab.Screen name="Profile" component={ComingSoon} />
-    </Tab.Navigator>
+<Tab.Screen name="Home" component={HomeScreen} />
+<Tab.Screen name="Map" component={FindBins} />
+<Tab.Screen name="Scan" component={ScanStack} />
+<Tab.Screen name="Rewards" component={ComingSoon} />
+<Tab.Screen name="Profile" component={ComingSoon} />
+      </Tab.Navigator>
   );
 }
 
