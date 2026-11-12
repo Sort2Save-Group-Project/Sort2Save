@@ -2,13 +2,13 @@
 
 import {
   ImageBackground,
-  Pressable,
-  StyleSheet,
+  Pressable,
   Text,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ProgressSteps from '../components/ProgressSteps.jsx';
+import { nfcVerificationStyles as styles } from '../constants/CommonStyles';
 
 
 // Steps shown at the top (fixed list, no API needed)
@@ -105,132 +105,3 @@ export default function NfcVerification({navigation}) {
     </ImageBackground>
   );
 }
-
-//STYLING BELOW
-
-const styles = StyleSheet.create({
-  background: {
-    flex: 1,
-    backgroundColor: '#E4F1E7',
-  },
-  overlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(255, 255, 255, 0.35)',
-  },
-  screen: {
-    flex: 1,
-  },
-  header: {
-    paddingHorizontal: 16,
-    paddingTop: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: 'rgba(255, 255, 255, 0.9)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  backIcon: {
-    fontSize: 28,
-    lineHeight: 30,
-    color: '#10264D',
-  },
-  headline: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#10264D',
-  },
-  headerSpace: {
-    width: 40,
-  },
-  stepsWrap: {
-    marginTop: 12,
-    paddingHorizontal: 16,
-  },
-  card: {
-    flex: 1,
-    marginTop: 14,
-    paddingHorizontal: 20,
-    paddingTop: 16,
-    // space reserved for the bottom tab bar
-    paddingBottom: 100,
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-    backgroundColor: '#F4F7F5',
-  },
-  image: {
-    flex: 1,
-    minHeight: 100,
-    borderRadius: 16,
-    backgroundColor: '#CFE8D6',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  imageIcon: {
-    fontSize: 64,
-  },
-  title: {
-    marginTop: 14,
-    fontSize: 18,
-    lineHeight: 24,
-    fontWeight: '700',
-    textAlign: 'center',
-    color: '#10264D',
-  },
-  description: {
-    marginTop: 4,
-    fontSize: 12,
-    lineHeight: 17,
-    textAlign: 'center',
-    color: '#52685F',
-  },
-  benefitRow: {
-    marginTop: 12,
-    flexDirection: 'row',
-    gap: 6,
-  },
-  benefit: {
-    flex: 1,
-    paddingVertical: 8,
-    borderRadius: 10,
-    backgroundColor: '#DDF1E3',
-    alignItems: 'center',
-  },
-  benefitIcon: {
-    fontSize: 16,
-  },
-  benefitLabel: {
-    marginTop: 2,
-    fontSize: 10,
-    color: '#18332A',
-  },
-  primaryButton: {
-    marginTop: 14,
-    minHeight: 52,
-    paddingHorizontal: 18,
-    borderRadius: 26,
-    backgroundColor: '#008F4C',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
-  },
-  nfcIcon: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#FFFFFF',
-  },
-  primaryButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#FFFFFF',
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-});

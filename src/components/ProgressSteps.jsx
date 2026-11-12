@@ -1,7 +1,8 @@
 // IMPORTS
 
 import { Fragment } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import { progressStepsStyles as styles } from '../constants/CommonStyles';
 
 
 // Progress steps function to return JSX describing the step tracker
@@ -39,57 +40,3 @@ export default function ProgressSteps({ steps }) {
     </View>
   );
 }
-
-//STYLING BELOW
-
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-  step: {
-    width: 64,
-    alignItems: 'center',
-  },
-  circle: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    borderWidth: 2,
-    borderColor: '#CBD5CF',
-    backgroundColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  circleDone: {
-    borderColor: '#008F4C',
-    backgroundColor: '#008F4C',
-  },
-  circleActive: {
-    borderColor: '#008F4C',
-  },
-  icon: {
-    fontSize: 14,
-    color: '#52685F',
-  },
-  iconDone: {
-    fontWeight: '700',
-    color: '#FFFFFF',
-  },
-  label: {
-    marginTop: 4,
-    fontSize: 9,
-    lineHeight: 12,
-    textAlign: 'center',
-    color: '#18332A',
-  },
-  line: {
-    flex: 1,
-    height: 2,
-    marginTop: 15,
-    backgroundColor: '#CBD5CF',
-  },
-  lineDone: {
-    backgroundColor: '#008F4C',
-  },
-});

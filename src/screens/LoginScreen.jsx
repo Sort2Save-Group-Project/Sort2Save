@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react';
 import {
   Alert, ImageBackground, KeyboardAvoidingView, Platform, Pressable,
-  ScrollView, StyleSheet, Text, TextInput, View,
+  ScrollView, Text, TextInput, View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import Svg, { Path } from 'react-native-svg';
+import { loginScreenStyles as styles } from '../constants/CommonStyles';
 
 // Small vector graphics stay sharp at different screen sizes.
 function Leaf() {
@@ -208,56 +209,3 @@ export default function LoginScreen({ navigation }) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  background: { flex: 1, backgroundColor: '#E4F1E7' },
-  overlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(255,255,255,0.25)' },
-  content: { flexGrow: 1, paddingTop: 12 },
-  backButton: {
-    width: 44, height: 44, borderRadius: 22, backgroundColor: '#FFFFFF',
-    alignItems: 'center', justifyContent: 'center', marginLeft: 2,
-  },
-  backArrow: { fontSize: 32, lineHeight: 36, color: '#84928A' },
-  photoSpace: { flexGrow: 1, minHeight: 150 },
-  card: {
-    width: '100%', maxWidth: 480, alignSelf: 'center', paddingHorizontal: 24,
-    paddingTop: 30, paddingBottom: 24, borderRadius: 28,
-    backgroundColor: 'rgba(255,255,255,0.98)',
-  },
-  brandRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 7 },
-  brand: { fontSize: 38, fontWeight: '700', color: '#10264D', letterSpacing: -1 },
-  brandGreen: { color: '#008F4C' },
-  tagline: { marginTop: 16, marginBottom: 40, fontSize: 12, lineHeight: 18, textAlign: 'center', color: '#60786D' },
-  field: {
-    minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: '#E0E7E3',
-    backgroundColor: '#F4F7F5', shadowColor: '#256444', shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.08, shadowRadius: 8, elevation: 2,
-  },
-  emailInput: { paddingHorizontal: 18, paddingVertical: 14, fontSize: 16, color: '#18332A', marginBottom: 12 },
-  passwordRow: { flexDirection: 'row', alignItems: 'center' },
-  passwordInput: { flex: 1, minWidth: 0, minHeight: 54, paddingLeft: 18, paddingVertical: 14, color: '#18332A', fontSize: 16 },
-  focused: { borderColor: '#008F4C' },
-  eyeButton: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  forgotButton: { alignSelf: 'flex-end', minHeight: 44, justifyContent: 'center', paddingLeft: 12 },
-  link: { fontSize: 13, fontWeight: '600', color: '#008F4C' },
-  primaryButton: {
-    minHeight: 54, paddingHorizontal: 20, paddingVertical: 12, borderRadius: 16,
-    backgroundColor: '#008F4C', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-  },
-  primaryText: { flex: 1, fontSize: 16, fontWeight: '600', color: '#FFFFFF' },
-  arrow: { marginLeft: 12, fontSize: 24, color: '#FFFFFF' },
-  divider: { flexDirection: 'row', alignItems: 'center', marginVertical: 24, gap: 18 },
-  line: { flex: 1, height: 1, backgroundColor: '#DADFDA' },
-  orText: { fontSize: 13, fontWeight: '600', color: '#888E89' },
-  googleButton: {
-    minHeight: 54, paddingVertical: 12, paddingHorizontal: 16, borderRadius: 16,
-    borderWidth: 1, borderColor: '#008F4C', backgroundColor: '#F5F8F6',
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 18,
-  },
-  googleText: { flexShrink: 1, fontSize: 16, fontWeight: '600', color: '#111111', textAlign: 'center' },
-  footer: { marginTop: 16, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
-  footerText: { fontSize: 12, color: '#60786D' },
-  signUpButton: { minHeight: 44, minWidth: 48, paddingHorizontal: 5, alignItems: 'center', justifyContent: 'center' },
-  pressed: { opacity: 0.7 },
-});

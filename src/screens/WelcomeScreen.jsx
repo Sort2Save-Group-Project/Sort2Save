@@ -3,12 +3,12 @@
 import {
   ImageBackground,
   Pressable,
-  ScrollView,
-  StyleSheet,
+  ScrollView,
   Text,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context'; 
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { welcomeScreenStyles as styles } from '../constants/CommonStyles'; 
 
 
 const features = [
@@ -103,145 +103,3 @@ export default function WelcomeScreen({navigation}) {
     </ImageBackground>
   );
 }
-
-//STYLING BELOW
-
-const styles = StyleSheet.create({
-  background: {
-    flex: 1,
-    backgroundColor: '#E4F1E7',
-  },
-  overlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(255, 255, 255, 0.35)',
-  },
-  screen: {
-    flex: 1,
-  },
-  content: {
-    flexGrow: 1,
-    paddingHorizontal: 20,
-    paddingTop: 16,
-    paddingBottom: 16,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 8,
-    padding: 16,
-    borderRadius: 24,
-    backgroundColor: 'rgba(255, 255, 255, 0.85)',
-  },
-  headingGroup: {
-    flex: 1,
-  },
-  headline: {
-    fontSize: 28,
-    lineHeight: 32,
-    fontWeight: '700',
-    color: '#10264D',
-  },
-  greenText: {
-    color: '#008F4C',
-  },
-  description: {
-    marginTop: 12,
-    fontSize: 14,
-    lineHeight: 20,
-    color: '#52685F',
-  },
-  spacer: {
-    flexGrow: 1,
-    minHeight: 120,
-  },
-  bottomPanel: {
-    padding: 12,
-    borderRadius: 24,
-    backgroundColor: 'rgba(255, 255, 255, 0.85)',
-  },
-  featurePanel: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    paddingVertical: 16,
-    paddingHorizontal: 4,
-    borderRadius: 20,
-    backgroundColor: '#FFFFFF',
-  },
-  feature: {
-    flexGrow: 1,
-    flexBasis: '25%',
-    minWidth: 64,
-    alignItems: 'center',
-    paddingHorizontal: 3,
-    paddingVertical: 4,
-  },
-  iconCircle: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    backgroundColor: '#D1F1D9',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 8,
-  },
-  featureIcon: {
-    fontSize: 23,
-  },
-  featureLabel: {
-    fontSize: 10,
-    lineHeight: 14,
-    textAlign: 'center',
-    color: '#18332A',
-  },
-  primaryButton: {
-    marginTop: 24,
-    minHeight: 52,
-    paddingVertical: 12,
-    paddingHorizontal: 18,
-    borderRadius: 14,
-    backgroundColor: '#008F4C',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  primaryButtonText: {
-    flex: 1,
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#FFFFFF',
-  },
-  arrow: {
-    marginLeft: 12,
-    fontSize: 24,
-    color: '#FFFFFF',
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  signInRow: {
-    marginTop: 8,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  signInPrompt: {
-    fontSize: 12,
-    color: '#52685F',
-  },
-  signInButton: {
-    minWidth: 48,
-    minHeight: 48,
-    paddingHorizontal: 6,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  signInLink: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#006B39',
-  },
-});
-
-
