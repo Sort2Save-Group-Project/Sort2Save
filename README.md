@@ -2,7 +2,7 @@
 
 University mobile app built with React Native, JavaScript, Expo and Supabase.
 
-The project targets **Expo SDK 57** to match the team's Expo Go client (reported version 57.0.9, supporting SDK 57). The Expo Go app version and project package patch version do not need to be identical; the supported SDK must match. After changing SDK versions, stop the running development server and run `npm start -- --clear`, then scan the newly displayed QR code. Coordinate SDK upgrades with the team's installed Expo Go support.
+The project targets **Expo SDK 58** to match the team's Expo Go client (reported version 58.0.17 , supporting SDK 58). The Expo Go app version and project package patch version do not need to be identical; the supported SDK must match. After changing SDK versions, stop the running development server and run `npm start -- --clear`, then scan the newly displayed QR code. Coordinate SDK upgrades with the team's installed Expo Go support.
 
 ## Current state
 
