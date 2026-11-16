@@ -1,0 +1,140 @@
+// IMPORTS
+
+import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { totalPoints, rewards } from '../constants/PlaceholderData';
+import { infoRewardScreenStyles as styles } from '../constants/CommonStyles';
+
+
+
+
+// Reward details screen function to return JSX describing the interface
+// The reward is passed in from the Rewards screen: navigation.navigate('InfoReward', { reward })
+
+
+export default function InfoRewardScreen({navigation, route}) {
+  // If the screen is opened without a reward (for testing), show the first placeholder reward
+  const reward = route.params && route.params.reward ? route.params.reward : rewards[2];
+
+  function handleBack() {
+    navigation.goBack();
+  }
+
+  function handleViewMyRewards() {
+    // navigation TODO: open a "My Rewards" screen with the vouchers the user already redeemed.
+    // For now this goes back to the list of rewards.
+    navigation.popToTop();
+  }
+
+  function handleContinue() {
+    // This check only helps the user. The server must check the balance again.
+    if (totalPoints < reward.points) {
+      Alert.alert(
+        'Not enough EcoPoints',
+        'You need ' + (reward.points - totalPoints) + ' more EcoPoints for this reward.'
+      );
+      return;
+    }
+
+    Alert.alert(
+      reward.name,
+      'Redeem for ' + reward.points + ' EcoPoints?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Redeem',
+          onPress: () => {
+            // API TODO: call a Supabase function that, in ONE step on the server, checks the
+            // balance, takes the points off, saves the redemption and returns the voucher.
+            // The phone must never change the points itself. Then show the voucher.
+            Alert.alert('Redeem', 'connect redeeming next');
+          },
+        },
+      ]
+    );
+  }
+
+  return (
+    <View style={styles.screen}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.top}>
+          <SafeAreaView edges={['top']} style={styles.topContent}>
+            <View style={styles.header}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Go back"
+                onPress={handleBack}
+                style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
+              >
+                <Text accessible={false} style={styles.backIcon}>‹</Text>
+              </Pressable>
+              <Text accessibilityRole="header" style={styles.headline}>Reward Details</Text>
+              <View style={styles.headerSpace} />
+            </View>
+            <Text style={styles.subtitle}>
+              Check the reward, points, and how to redeem it.
+            </Text>
+
+            {/* API TODO: show the reward image (imageUrl) here instead of the icon */}
+            <View style={[styles.hero, { backgroundColor: reward.color }]}>
+              <Text accessible={false} style={styles.heroIcon}>{reward.icon}</Text>
+            </View>
+          </SafeAreaView>
+        </View>
+
+        <View style={styles.body}>
+          <Text accessibilityRole="header" style={styles.title}>{reward.name}</Text>
+          <Text style={styles.description}>{reward.subtitle}</Text>
+
+          <View style={styles.infoRow}>
+            <View style={styles.infoBox}>
+              <Text style={styles.infoLabel}>Required Points</Text>
+              <Text style={styles.infoValue}>
+                {reward.points} <Text style={styles.infoUnit}>EcoPoints</Text>
+              </Text>
+            </View>
+            <View style={styles.infoBox}>
+              <Text style={styles.infoLabel}>Reward Type</Text>
+              <Text style={styles.infoValue}>{reward.type}</Text>
+            </View>
+          </View>
+
+          <View style={styles.detailsCard}>
+            <Text style={styles.detailsText}>{reward.details}</Text>
+
+            <Text accessibilityRole="header" style={styles.detailsTitle}>How to redeem</Text>
+            {reward.steps.map((step, index) => (
+              <View key={step} style={styles.stepRow}>
+                <View style={styles.stepNumber}>
+                  <Text style={styles.stepNumberText}>{index + 1}</Text>
+                </View>
+                <Text style={styles.stepText}>{step}</Text>
+              </View>
+            ))}
+          </View>
+
+          <View style={styles.spacer} />
+
+          <Pressable
+            accessibilityRole="button"
+            onPress={handleViewMyRewards}
+            style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
+          >
+            <Text style={styles.primaryButtonText}>View My Rewards</Text>
+          </Pressable>
+
+          <Pressable
+            accessibilityRole="button"
+            onPress={handleContinue}
+            style={({ pressed }) => [styles.outlineButton, pressed && styles.pressed]}
+          >
+            <Text style={styles.outlineButtonText}>Continue</Text>
+          </Pressable>
+        </View>
+      </ScrollView>
+    </View>
+  );
+}

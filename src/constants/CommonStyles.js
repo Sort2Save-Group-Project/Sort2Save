@@ -2541,3 +2541,656 @@ export const progressStepsStyles = StyleSheet.create({
     backgroundColor: '#008F4C',
   },
 });
+// ===========================================================================
+// PASTE EVERYTHING IN THIS FILE AT THE VERY BOTTOM OF src/constants/CommonStyles.js
+// (it adds three new sections: RewardScreen, InfoRewardScreen and ProfileScreen).
+// Do not copy this comment block. Do not add another import: CommonStyles.js already
+// imports StyleSheet at the top.
+// ===========================================================================
+
+
+// ===========================================================================
+// RewardScreen styles (used by src/screens/RewardScreen.jsx)
+// ===========================================================================
+
+export const rewardScreenStyles = StyleSheet.create({
+  background: {
+    flex: 1,
+    backgroundColor: '#E4F1E7',
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(255, 255, 255, 0.35)',
+  },
+  screen: {
+    flex: 1,
+  },
+  content: {
+    flexGrow: 1,
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    // extra space so the bottom tab bar does not cover the last cards
+    paddingBottom: 110,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  headline: {
+    fontSize: 28,
+    lineHeight: 32,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  pointsPill: {
+    minHeight: 48,
+    paddingHorizontal: 12,
+    borderRadius: 24,
+    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  pointsIcon: {
+    fontSize: 20,
+  },
+  pointsLabel: {
+    fontSize: 10,
+    color: '#52685F',
+  },
+  pointsValue: {
+    fontSize: 18,
+    lineHeight: 20,
+    fontWeight: '700',
+    color: '#008F4C',
+  },
+  chevron: {
+    fontSize: 22,
+    color: '#18332A',
+  },
+  panel: {
+    paddingVertical: 12,
+    paddingHorizontal: 6,
+    borderRadius: 24,
+    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+  },
+  categoryRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  category: {
+    flex: 1,
+    alignItems: 'center',
+    paddingHorizontal: 2,
+  },
+  iconCircle: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: '#EEF3F0',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 6,
+  },
+  iconCircleSelected: {
+    backgroundColor: '#008F4C',
+  },
+  categoryIcon: {
+    fontSize: 22,
+  },
+  categoryLabel: {
+    fontSize: 10,
+    lineHeight: 13,
+    textAlign: 'center',
+    color: '#18332A',
+  },
+  banner: {
+    minHeight: 110,
+    padding: 16,
+    borderRadius: 24,
+    backgroundColor: '#DDF1C9',
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  bannerText: {
+    flex: 1,
+  },
+  bannerTitle: {
+    fontSize: 17,
+    lineHeight: 23,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  bannerButton: {
+    alignSelf: 'flex-start',
+    marginTop: 10,
+    minHeight: 40,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+    backgroundColor: '#0E3B2B',
+    justifyContent: 'center',
+  },
+  bannerButtonText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  bannerEmoji: {
+    marginLeft: 8,
+    fontSize: 54,
+  },
+  section: {
+    gap: 4,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  sectionTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  linkButton: {
+    minHeight: 40,
+    paddingHorizontal: 4,
+    justifyContent: 'center',
+  },
+  link: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#006B39',
+  },
+  cardRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  card: {
+    borderRadius: 14,
+    backgroundColor: '#FFFFFF',
+    overflow: 'hidden',
+  },
+  cardImage: {
+    height: 64,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cardIcon: {
+    fontSize: 30,
+  },
+  cardBody: {
+    padding: 6,
+  },
+  cardName: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  cardSubtitle: {
+    marginBottom: 4,
+    fontSize: 9,
+    color: '#52685F',
+  },
+  costChip: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 10,
+    backgroundColor: '#D1F1D9',
+  },
+  costText: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: '#006B39',
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+});
+
+
+// ===========================================================================
+// InfoRewardScreen styles (used by src/screens/InfoRewardScreen.jsx)
+// ===========================================================================
+
+export const infoRewardScreenStyles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+  content: {
+    flexGrow: 1,
+  },
+  // Dark green header area at the top (back button, title, subtitle and the reward picture)
+  top: {
+    backgroundColor: '#0B6B3A',
+  },
+  topContent: {
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    paddingBottom: 16,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  backButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  backIcon: {
+    fontSize: 28,
+    lineHeight: 30,
+    color: '#10264D',
+  },
+  headline: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  headerSpace: {
+    width: 40,
+  },
+  subtitle: {
+    marginTop: 6,
+    fontSize: 12,
+    lineHeight: 16,
+    textAlign: 'center',
+    color: '#D1F1D9',
+  },
+  hero: {
+    marginTop: 12,
+    height: 120,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  heroIcon: {
+    fontSize: 60,
+  },
+  body: {
+    flex: 1,
+    paddingHorizontal: 20,
+    paddingTop: 14,
+    // space reserved for the bottom tab bar
+    paddingBottom: 100,
+  },
+  title: {
+    fontSize: 20,
+    lineHeight: 26,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  description: {
+    marginTop: 2,
+    fontSize: 13,
+    color: '#52685F',
+  },
+  infoRow: {
+    marginTop: 12,
+    flexDirection: 'row',
+    gap: 10,
+  },
+  infoBox: {
+    flex: 1,
+    padding: 10,
+    borderRadius: 12,
+    backgroundColor: '#EAF6EE',
+  },
+  infoLabel: {
+    fontSize: 11,
+    color: '#52685F',
+  },
+  infoValue: {
+    marginTop: 2,
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  infoUnit: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#52685F',
+  },
+  detailsCard: {
+    marginTop: 12,
+    padding: 12,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#DCE5DF',
+    backgroundColor: '#FFFFFF',
+  },
+  detailsText: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: '#18332A',
+  },
+  detailsTitle: {
+    marginTop: 10,
+    marginBottom: 6,
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  stepRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 3,
+  },
+  stepNumber: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: '#008F4C',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepNumberText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  stepText: {
+    flex: 1,
+    fontSize: 12,
+    lineHeight: 16,
+    color: '#18332A',
+  },
+  spacer: {
+    flexGrow: 1,
+    minHeight: 12,
+  },
+  primaryButton: {
+    minHeight: 50,
+    paddingHorizontal: 18,
+    borderRadius: 25,
+    backgroundColor: '#0B6B3A',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  primaryButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  outlineButton: {
+    marginTop: 10,
+    minHeight: 50,
+    paddingHorizontal: 18,
+    borderRadius: 25,
+    borderWidth: 1.5,
+    borderColor: '#0B6B3A',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  outlineButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#0B6B3A',
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+});
+
+
+// ===========================================================================
+// ProfileScreen styles (used by src/screens/ProfileScreen.jsx)
+// ===========================================================================
+
+export const profileScreenStyles = StyleSheet.create({
+  background: {
+    flex: 1,
+    backgroundColor: '#E4F1E7',
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(255, 255, 255, 0.35)',
+  },
+  screen: {
+    flex: 1,
+  },
+  content: {
+    flexGrow: 1,
+    gap: 10,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    // extra space so the bottom tab bar does not cover the last card
+    paddingBottom: 110,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  avatar: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: '#D1F1D9',
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  avatarText: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#006B39',
+  },
+  headerText: {
+    flex: 1,
+  },
+  headline: {
+    fontSize: 22,
+    lineHeight: 26,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  description: {
+    fontSize: 12,
+    lineHeight: 16,
+    color: '#52685F',
+  },
+  pointsCard: {
+    padding: 14,
+    borderRadius: 20,
+    backgroundColor: '#0B6B3A',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  pointsIcon: {
+    fontSize: 30,
+  },
+  pointsText: {
+    flex: 1,
+  },
+  pointsLabel: {
+    fontSize: 12,
+    color: '#D1F1D9',
+  },
+  pointsValue: {
+    fontSize: 28,
+    lineHeight: 32,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  smallButton: {
+    minHeight: 40,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  smallButtonText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#0B6B3A',
+  },
+  panel: {
+    padding: 12,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+  },
+  statRow: {
+    flexDirection: 'row',
+  },
+  stat: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  statIcon: {
+    fontSize: 20,
+  },
+  statValue: {
+    marginTop: 2,
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  statLabel: {
+    fontSize: 9,
+    lineHeight: 12,
+    textAlign: 'center',
+    color: '#52685F',
+  },
+  levelRow: {
+    marginTop: 12,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: '#E3ECE6',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  levelIcon: {
+    fontSize: 26,
+  },
+  levelText: {
+    flex: 1,
+  },
+  levelName: {
+    marginBottom: 6,
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  progressTrack: {
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: '#E3ECE6',
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: '#008F4C',
+  },
+  levelHint: {
+    marginTop: 4,
+    fontSize: 10,
+    color: '#52685F',
+  },
+  menuRow: {
+    minHeight: 52,
+    paddingVertical: 6,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  menuRowBorder: {
+    borderTopWidth: 1,
+    borderTopColor: '#E3ECE6',
+  },
+  menuIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: '#D1F1D9',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  menuIconText: {
+    fontSize: 16,
+  },
+  menuText: {
+    flex: 1,
+  },
+  menuTitle: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  menuSubtitle: {
+    fontSize: 10,
+    lineHeight: 14,
+    color: '#52685F',
+  },
+  chevron: {
+    fontSize: 22,
+    color: '#18332A',
+  },
+  panelHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  panelTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  linkButton: {
+    minHeight: 40,
+    paddingHorizontal: 4,
+    justifyContent: 'center',
+  },
+  link: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#006B39',
+  },
+  previewRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  previewCard: {
+    flex: 1,
+  },
+  previewImage: {
+    height: 56,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  previewIcon: {
+    fontSize: 26,
+  },
+  previewName: {
+    marginTop: 4,
+    fontSize: 10,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  previewPoints: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: '#006B39',
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+});
