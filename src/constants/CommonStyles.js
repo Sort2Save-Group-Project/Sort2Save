@@ -2541,12 +2541,6 @@ export const progressStepsStyles = StyleSheet.create({
     backgroundColor: '#008F4C',
   },
 });
-// ===========================================================================
-// PASTE EVERYTHING IN THIS FILE AT THE VERY BOTTOM OF src/constants/CommonStyles.js
-// (it adds three new sections: RewardScreen, InfoRewardScreen and ProfileScreen).
-// Do not copy this comment block. Do not add another import: CommonStyles.js already
-// imports StyleSheet at the top.
-// ===========================================================================
 
 
 // ===========================================================================
@@ -3189,6 +3183,257 @@ export const profileScreenStyles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '700',
     color: '#006B39',
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+});
+
+
+// ===========================================================================
+// MyCardScreen styles (used by src/screens/MyCardScreen.jsx)
+// ===========================================================================
+
+export const myCardScreenStyles = StyleSheet.create({
+  background: {
+    flex: 1,
+    backgroundColor: '#E4F1E7',
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(255, 255, 255, 0.55)',
+  },
+  screen: {
+    flex: 1,
+  },
+  content: {
+    flexGrow: 1,
+    gap: 10,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    // extra space so the bottom tab bar does not cover the Continue button
+    paddingBottom: 110,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+  },
+  backButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  backIcon: {
+    fontSize: 28,
+    lineHeight: 30,
+    color: '#10264D',
+  },
+  headerText: {
+    flex: 1,
+    paddingRight: 50,
+    alignItems: 'center',
+  },
+  headline: {
+    fontSize: 26,
+    lineHeight: 32,
+    fontWeight: '700',
+  },
+  greenText: {
+    color: '#008F4C',
+  },
+  navyText: {
+    color: '#10264D',
+  },
+  subtitle: {
+    marginTop: 2,
+    fontSize: 12,
+    lineHeight: 16,
+    textAlign: 'center',
+    color: '#52685F',
+  },
+  // The green membership card
+  card: {
+    height: 170,
+    padding: 16,
+    borderRadius: 18,
+    backgroundColor: '#0B8A4A',
+    overflow: 'hidden',
+    justifyContent: 'space-between',
+  },
+  // Decorative lighter circle in the corner of the card
+  cardCircle: {
+    position: 'absolute',
+    right: -40,
+    bottom: -60,
+    width: 190,
+    height: 190,
+    borderRadius: 95,
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+  },
+  cardTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  cardBrand: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  cardNfc: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#D1F1D9',
+  },
+  cardName: {
+    marginTop: -28,
+    fontSize: 14,
+    color: '#D1F1D9',
+  },
+  cardBottom: {
+    flexDirection: 'row',
+    gap: 28,
+  },
+  cardLabel: {
+    fontSize: 10,
+    color: '#D1F1D9',
+  },
+  cardValue: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  // The two big buttons under the card (Show QR Code and Tap with NFC)
+  actionRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  actionButton: {
+    flex: 1,
+    minHeight: 52,
+    padding: 8,
+    borderRadius: 12,
+    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  actionIcon: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#008F4C',
+  },
+  actionText: {
+    flex: 1,
+  },
+  actionTitle: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  actionSubtitle: {
+    fontSize: 9,
+    lineHeight: 12,
+    color: '#52685F',
+  },
+  sectionTitle: {
+    marginTop: 4,
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  // One row in the Card Options list
+  optionRow: {
+    minHeight: 48,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    backgroundColor: '#CDEBD3',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  optionText: {
+    flex: 1,
+  },
+  optionTitle: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  optionSubtitle: {
+    fontSize: 10,
+    lineHeight: 13,
+    color: '#52685F',
+  },
+  chevron: {
+    fontSize: 22,
+    color: '#18332A',
+  },
+  // "Add to Apple Wallet" (dark) and "Add to Google Wallet" (light) buttons
+  walletDark: {
+    minHeight: 48,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    backgroundColor: '#3A3A3C',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  walletLight: {
+    minHeight: 48,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#DCE5DF',
+    backgroundColor: '#FFFFFF',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  walletIcon: {
+    fontSize: 20,
+  },
+  walletTextLight: {
+    flex: 1,
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  walletTextDark: {
+    flex: 1,
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  walletChevronLight: {
+    fontSize: 22,
+    color: '#FFFFFF',
+  },
+  walletChevronDark: {
+    fontSize: 22,
+    color: '#18332A',
+  },
+  spacer: {
+    flexGrow: 1,
+    minHeight: 8,
+  },
+  outlineButton: {
+    minHeight: 50,
+    paddingHorizontal: 18,
+    borderRadius: 25,
+    borderWidth: 1.5,
+    borderColor: '#0B6B3A',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  outlineButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#0B6B3A',
   },
   pressed: {
     opacity: 0.7,

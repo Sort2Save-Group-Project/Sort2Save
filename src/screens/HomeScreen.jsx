@@ -4,7 +4,8 @@ import {
   Alert,
   ImageBackground,
   Pressable,
-  ScrollView,
+  ScrollView,
+
   Text,
   View,
 } from 'react-native';
@@ -36,10 +37,10 @@ const activities = [
 ];
 
 const quickActions = [
-  { id: 'activity', icon: '📈', label: 'My activity' },
-  { id: 'bins', icon: '📍', label: 'Find Nearby\nSmart Bins' },
-  { id: 'rewards', icon: '🎁', label: 'Redeem\nRewards' },
-  { id: 'learn', icon: '♻️', label: 'Learn & Recycle' },
+  { id: "activity", icon: "📈", label: "My activity" },
+  { id: "bins", icon: "📍", label: "Find Nearby\nSmart Bins" },
+  { id: "rewards", icon: "🎁", label: "Redeem\nRewards" },
+  { id: "card", icon: "💳", label: "My Card" },
 ];
 
 
@@ -59,12 +60,18 @@ export default function HomeScreen({navigation}) {
     // navigation TODO: navigation.navigate('Profile') once that screen exists
     Alert.alert('Profile', 'connect the profile screen next');
   }
-
-  function handleQuickAction(id) {
-    // navigation TODO: activity, bins (Map), rewards (Rewards) and learn each need their own screen
-    Alert.alert('Quick action', 'connect ' + id + ' next');
-  }
-
+    // navigation TODO: navigation.navigate('Scan', { screen: 'MyCard' }) once that screen exists
+    function handleQuickAction(id) {
+      if (id === "card") {
+        navigation.navigate("Scan", { screen: "MyCard" });
+      } else if (id === "bins") {
+        navigation.navigate("Map");
+      } else if (id === "rewards") {
+        navigation.navigate("Rewards");
+      } else {
+        Alert.alert("My activity", "connect the activity screen next");
+      }
+    }
   function handleViewAllBins() {
     // API TODO 4: show the full list of nearby bins
     Alert.alert('Nearby Smart Bins', 'connect the map screen next');
