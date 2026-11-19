@@ -1,6 +1,7 @@
+import { requireSupabase } from '../services/supabase';
 // IMPORTS
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Alert,
   ImageBackground,
@@ -18,6 +19,8 @@ import { signUpScreenStyles as styles } from '../constants/CommonStyles';
 // Sign up screen function to return JSX describing the interface
 
 export default function SignUpScreen({ navigation }) {
+  const submitting = useRef(false);
+  const [busy, setBusy] = useState(false);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -30,7 +33,8 @@ export default function SignUpScreen({ navigation }) {
     navigation.goBack();
   }
 
-  function handleCreateAccount() {
+  async function handleCreateAccount() {
+    if (submitting.current) return;
     const name = fullName.trim();
     const address = email.trim();
 
@@ -55,8 +59,23 @@ export default function SignUpScreen({ navigation }) {
       return;
     }
 
-    // TODO: call Supabase sign up here, and only go to Home if it succeeds
-navigation.reset({ index: 0, routes: [{ name: 'Home' }] });
+    submitting.current = true;
+    setBusy(true);
+    try {
+      const { data, error } = await requireSupabase().auth.signUp({
+        email: address, password,
+        options: { data: { full_name: name } },
+      });
+      if (error) throw error;
+      // With Confirm Email disabled in Supabase, signup supplies the session.
+      // AuthProvider opens Home only after Supabase actually signs the user in.
+      if (!data.session) {
+        Alert.alert('Email confirmation still required', 'Check your inbox for a confirmation link, then log in.');
+      }
+    } catch (error) {
+      Alert.alert('Could not create account', error.message || 'Check your connection and try again.');
+    } finally { submitting.current = false; setBusy(false); }
+
   }
 
   function handleGoogle() {
@@ -207,10 +226,12 @@ navigation.reset({ index: 0, routes: [{ name: 'Home' }] });
 
               <Pressable
                 accessibilityRole="button"
+                disabled={busy}
+                accessibilityState={{ disabled: busy, busy }}
                 onPress={handleCreateAccount}
                 style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
               >
-                <Text style={styles.primaryButtonText}>Create Account</Text>
+                <Text style={styles.primaryButtonText}>{busy ? 'Creating account…' : 'Create Account'}</Text>
                 <Text accessible={false} style={styles.arrow}>→</Text>
               </Pressable>
 

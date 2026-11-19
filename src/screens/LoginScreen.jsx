@@ -1,14 +1,14 @@
+import { requireSupabase } from '../services/supabase';
 import { useRef, useState } from 'react';
 import {
   Alert, ImageBackground, KeyboardAvoidingView, Platform, Pressable,
-  ScrollView, Text, TextInput, View,
+  ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import Svg, { Path } from 'react-native-svg';
-import { loginScreenStyles as styles } from '../constants/CommonStyles';
 
-// Small vector graphics stay sharp at different screen sizes.
+
 function Leaf() {
   return (
     <Svg width={30} height={38} viewBox="0 0 30 38" accessible={false}>
@@ -42,12 +42,15 @@ function GoogleMark() {
 export default function LoginScreen({ navigation }) {
   const insets = useSafeAreaInsets();
   const passwordInput = useRef(null);
+  const submitting = useRef(false);
+  const [busy, setBusy] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [focusedField, setFocusedField] = useState(null);
 
-  function handleLogIn() {
+  async function handleLogIn() {
+    if (submitting.current) return;
     if (!email.trim() || !password) {
       Alert.alert('Missing details', 'Please enter your email address and password.');
       return;
@@ -56,17 +59,31 @@ export default function LoginScreen({ navigation }) {
       Alert.alert('Check your email', 'Please enter a valid email address.');
       return;
     }
-        // Replace this with the Supabase sign-in request when authentication is ready.
-    // Only go to Home once that request succeeds.
-    navigation.reset({ index: 0, routes: [{ name: 'Home' }] });
+    submitting.current = true;
+    setBusy(true);
+    try {
+      const { error } = await requireSupabase().auth.signInWithPassword({ email: email.trim(), password });
+      if (error) throw error;
+      // AuthProvider receives the session and opens Home; never navigate on validation alone.
+    } catch (error) {
+      if (error.code === 'email_not_confirmed') {
+        Alert.alert('Account not confirmed', 'This account still requires email confirmation. Follow the link in your existing confirmation email, then log in.');
+      } else {
+        Alert.alert('Could not log in', error.message || 'Check your connection and try again.');
+      }
+    } finally { submitting.current = false; setBusy(false); }
   }
 
   function handleForgotPassword() {
-    Alert.alert('Password reset not connected yet', 'No reset email has been sent.');
+    if (process.env.EXPO_PUBLIC_PASSWORD_RESET_ENABLED !== 'true') {
+      Alert.alert('Password reset unavailable', 'Password reset is not enabled for this prototype yet.');
+      return;
+    }
+    navigation.navigate('ResetPassword', { email: email.trim() });
   }
 
   function handleGoogle() {
-    // Intentionally a no-op: visual placeholder requested for this prototype.
+    // visual placeholder
   }
 
   return (
@@ -169,10 +186,12 @@ export default function LoginScreen({ navigation }) {
 
               <Pressable
                 accessibilityRole="button"
+                disabled={busy}
+                accessibilityState={{ disabled: busy, busy }}
                 onPress={handleLogIn}
                 style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
               >
-                <Text style={styles.primaryText}>Log In</Text>
+                <Text style={styles.primaryText}>{busy ? 'Logging in…' : 'Log In'}</Text>
                 <Text accessible={false} style={styles.arrow}>→</Text>
               </Pressable>
 
@@ -209,3 +228,61 @@ export default function LoginScreen({ navigation }) {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  background: { flex: 1, backgroundColor: '#E4F1E7' },
+  overlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(255,255,255,0.25)' },
+  content: { flexGrow: 1, paddingTop: 12 },
+  backButton: {
+    width: 44, height: 44, borderRadius: 22, backgroundColor: '#FFFFFF',
+    alignItems: 'center', justifyContent: 'center', marginLeft: 2,
+  },
+
+  backArrow: { fontSize: 32, lineHeight: 36, color: '#84928A' },
+  photoSpace: { flexGrow: 1, minHeight: 150 },
+  card: {
+    width: '100%', maxWidth: 480, alignSelf: 'center', paddingHorizontal: 24,
+    paddingTop: 30, paddingBottom: 24, borderRadius: 28,
+    backgroundColor: 'rgba(255,255,255,0.98)',
+  },
+
+  brandRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 7 },
+  brand: { fontSize: 38, fontWeight: '700', color: '#10264D', letterSpacing: -1 },
+  brandGreen: { color: '#008F4C' },
+  tagline: { marginTop: 16, marginBottom: 40, fontSize: 12, lineHeight: 18, textAlign: 'center', color: '#60786D' },
+  field: {
+    minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: '#E0E7E3',
+    backgroundColor: '#F4F7F5', shadowColor: '#256444', shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.08, shadowRadius: 8, elevation: 2,
+  },
+
+  emailInput: { paddingHorizontal: 18, paddingVertical: 14, fontSize: 16, color: '#18332A', marginBottom: 12 },
+  passwordRow: { flexDirection: 'row', alignItems: 'center' },
+  passwordInput: { flex: 1, minWidth: 0, minHeight: 54, paddingLeft: 18, paddingVertical: 14, color: '#18332A', fontSize: 16 },
+  focused: { borderColor: '#008F4C' },
+  eyeButton: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  forgotButton: { alignSelf: 'flex-end', minHeight: 44, justifyContent: 'center', paddingLeft: 12 },
+  link: { fontSize: 13, fontWeight: '600', color: '#008F4C' },
+  primaryButton: {
+    minHeight: 54, paddingHorizontal: 20, paddingVertical: 12, borderRadius: 16,
+    backgroundColor: '#008F4C', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
+  },
+
+  primaryText: { flex: 1, fontSize: 16, fontWeight: '600', color: '#FFFFFF' },
+  arrow: { marginLeft: 12, fontSize: 24, color: '#FFFFFF' },
+  divider: { flexDirection: 'row', alignItems: 'center', marginVertical: 24, gap: 18 },
+  line: { flex: 1, height: 1, backgroundColor: '#DADFDA' },
+  orText: { fontSize: 13, fontWeight: '600', color: '#888E89' },
+  googleButton: {
+    minHeight: 54, paddingVertical: 12, paddingHorizontal: 16, borderRadius: 16,
+    borderWidth: 1, borderColor: '#008F4C', backgroundColor: '#F5F8F6',
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 18,
+  },
+
+  googleText: { flexShrink: 1, fontSize: 16, fontWeight: '600', color: '#111111', textAlign: 'center' },
+  footer: { marginTop: 16, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
+  footerText: { fontSize: 12, color: '#60786D' },
+  signUpButton: { minHeight: 44, minWidth: 48, paddingHorizontal: 5, alignItems: 'center', justifyContent: 'center' },
+  pressed: { opacity: 0.7 },
+});

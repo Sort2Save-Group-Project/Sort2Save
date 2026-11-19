@@ -1,3 +1,4 @@
+import { useAuth } from '../context/AuthContext';
 // IMPORTS
 
 import {
@@ -17,8 +18,7 @@ import { homeScreenStyles as styles } from '../constants/CommonStyles';
 // Search for "API TODO" to find what the Supabase developer needs to connect.
 // Put the Supabase calls in src/services/, and keep points read-only on the phone.
 
-// API TODO 1: get the signed-in user's name (and avatar) from the profiles table
-const user = { name: 'Laxc' };
+// Display name comes from the authenticated Supabase user.
 
 // API TODO 2: get points, points to next level, next level and progress (0 to 1) from the server
 const points = { total: 1500, toNextLevel: 800, nextLevel: 4, progress: 0.65 };
@@ -49,6 +49,8 @@ const quickActions = [
 
 
 export default function HomeScreen({navigation}) {
+  const { user } = useAuth();
+  const displayName = user?.user_metadata?.full_name || user?.email || 'there';
 
   function handleNotifications() {
     // API TODO 3: open notifications and mark them as read
@@ -56,8 +58,7 @@ export default function HomeScreen({navigation}) {
   }
 
   function handleProfile() {
-    // navigation TODO: navigation.navigate('Profile') once that screen exists
-    Alert.alert('Profile', 'connect the profile screen next');
+    navigation.navigate('Profile');
   }
 
   function handleQuickAction(id) {
@@ -101,7 +102,7 @@ export default function HomeScreen({navigation}) {
           <View style={styles.header}>
             <Text accessibilityRole="header" style={styles.headline}>
               <Text style={styles.greenText}>Hello, </Text>
-              {user.name}!
+              {displayName}!
             </Text>
 
             <View style={styles.headerButtons}>
@@ -122,7 +123,7 @@ export default function HomeScreen({navigation}) {
                 style={({ pressed }) => [styles.roundButton, pressed && styles.pressed]}
               >
                 {/* API TODO 1: show the avatar image here if the user has one */}
-                <Text style={styles.avatarText}>{user.name.charAt(0)}</Text>
+                <Text style={styles.avatarText}>{displayName.charAt(0)}</Text>
               </Pressable>
             </View>
           </View>

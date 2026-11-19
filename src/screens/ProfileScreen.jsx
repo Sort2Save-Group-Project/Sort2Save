@@ -1,3 +1,6 @@
+import { useRef, useState } from 'react';
+import { useAuth } from '../context/AuthContext';
+import { requireSupabase } from '../services/supabase';
 // IMPORTS
 
 import {
@@ -27,10 +30,24 @@ const menuItems = [
 
 
 // Profile screen function to return JSX describing the interface
-// The user, points, stats and rewards are placeholders from src/constants/PlaceholderData.js
+// Identity comes from Supabase; points, stats and rewards remain demo data.
 
 
 export default function ProfileScreen({navigation}) {
+  const { user } = useAuth();
+  const displayName = user?.user_metadata?.full_name || user?.email || 'Your profile';
+  const [signingOut, setSigningOut] = useState(false);
+  const signOutLock = useRef(false);
+  async function handleSignOut() {
+    if (signOutLock.current) return;
+    signOutLock.current = true;
+    setSigningOut(true);
+    try {
+      const { error } = await requireSupabase().auth.signOut({ scope: 'local' });
+      if (error) throw error;
+    } catch (error) { Alert.alert('Could not sign out', error.message || 'Please try again.'); }
+    finally { signOutLock.current = false; setSigningOut(false); }
+  }
   // The first four popular rewards are shown in the "Rewards Preview" row
   const previewRewards = rewards.filter((reward) => reward.section === 'popular').slice(0, 4);
 
@@ -41,8 +58,6 @@ export default function ProfileScreen({navigation}) {
 
   function handleMenuItem(item) {
     // navigation TODO: open each screen (MyActivity, impact, challenges, settings, help).
-    // Signing out belongs in Settings: call supabase.auth.signOut() there, then
-    // navigation.reset({ index: 0, routes: [{ name: 'Welcome' }] }).
     Alert.alert(item.title, 'connect the ' + item.title + ' screen next');
   }
 
@@ -71,14 +86,20 @@ export default function ProfileScreen({navigation}) {
           <View style={styles.header}>
             <View style={styles.avatar}>
               {/* API TODO: show the user's avatar image here if they have one */}
-              <Text style={styles.avatarText}>{currentUser.name.charAt(0)}</Text>
+              <Text style={styles.avatarText}>{displayName.charAt(0)}</Text>
             </View>
             <View style={styles.headerText}>
-              <Text accessibilityRole="header" style={styles.headline}>{currentUser.name}</Text>
+              <Text accessibilityRole="header" style={styles.headline}>{displayName}</Text>
               <Text style={styles.description}>{currentUser.tagline}</Text>
             </View>
           </View>
 
+          <Text style={styles.description}>{user?.email}</Text>
+          <Pressable accessibilityRole="button" disabled={signingOut} onPress={handleSignOut}
+            style={{ padding: 16, backgroundColor: '#008F4C', borderRadius: 12, marginVertical: 12 }}>
+            <Text style={{ color: 'white', textAlign: 'center', fontWeight: '600' }}>{signingOut ? 'Signing out…' : 'Log out'}</Text>
+          </Pressable>
+          <Text style={styles.description}>Points, rewards and impact below are demo data.</Text>
           <View style={styles.pointsCard}>
             <Text accessible={false} style={styles.pointsIcon}>🌱</Text>
             <View style={styles.pointsText}>
