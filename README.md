@@ -6,7 +6,7 @@ The project targets **Expo SDK 58** to match the team's Expo Go client (reported
 
 ## Current state
 
-Scaffolding only: dependencies, configuration, environment templates and empty folders. No application JavaScript, screens, database tables or server functions have been implemented. There is deliberately no `App.js`; the app cannot render or bundle until the team writes its entry screen. The start commands are prepared for that next stage.
+The app has welcome, login, signup and main-tab screens. Email/password authentication is wired to Supabase, with session persistence and logout. This prototype uses signup without email confirmation. Connect the Sort2Save project and follow [the authentication setup and phone checks](docs/AUTH_SETUP.md). Points, rewards, bins and activity still use demo data; AI classification and gift-card fulfilment are not connected.
 
 ## Intended app
 
@@ -31,13 +31,13 @@ cp .env.example .env.local        # macOS/Linux
 Copy-Item .env.example .env.local  # Windows PowerShell
 ```
 
-Fill in the public Supabase project URL and publishable key when a Supabase project exists. Commit both `package.json` and `package-lock.json` whenever dependencies change; teammates use `npm ci` to install the locked versions.
+Fill in the public URL and publishable key from the Sort2Save Supabase project (see docs/AUTH_SETUP.md). Commit both `package.json` and `package-lock.json` whenever dependencies change; teammates use `npm ci` to install the locked versions.
 
 ```sh
 npm run check:dependencies
 ```
 
-Once `App.js` has been implemented, use `npm start` for the Expo development server, `npm run ios` for an installed iOS simulator, or `npm run android` for an installed Android emulator/device. Native build tools and simulators are separate from npm dependencies. This scaffold does not install Xcode or Android Studio, create cloud accounts, or deploy anything.
+Use `npm start` for the Expo development server, `npm run ios` for an installed iOS simulator, or `npm run android` for an installed Android emulator/device. Native build tools and simulators are separate from npm dependencies. This scaffold does not install Xcode or Android Studio, create cloud accounts, or deploy anything.
 
 ## Running the app
 
@@ -220,13 +220,13 @@ Empty folders contain `.gitkeep` placeholders because Git tracks files rather th
 
 The root `.env.local` is ignored by Git. `.env.example` is the safe template teammates copy. Expo exposes `EXPO_PUBLIC_` values in the installed app, so these must never contain secrets. A public Supabase key is intended for client use; data access must later be controlled with authentication and Row Level Security policies.
 
-An AI key must live on the backend, not inside the mobile app. `supabase/functions/.env.example` provides a backend-only template, with an ignored `.env.local` beside it. When local functions are implemented, explicitly pass that file to the Supabase CLI; production uses Supabase function secrets. No credentials are present and no API calls are implemented.
+An AI key must live on the backend, not inside the mobile app. `supabase/functions/.env.example` provides a backend-only template, with an ignored `.env.local` beside it. When local functions are implemented, explicitly pass that file to the Supabase CLI; production uses Supabase function secrets. Authentication calls are implemented; the AI and reward backend remains planned.
 
 The planned backend should classify images, validate the expected QR/bin category and award points once per disposal attempt. Points and redemption balances must be updated atomically on the server; the phone should not be allowed to assign itself points. These are future implementation requirements, not completed functionality.
 
 ## Scaffold verification
 
-The installed top-level dependency tree resolves, Expo can read the app configuration, and Git ignores both local environment files and `node_modules`. No app runtime tests were run because application code is intentionally absent.
+The installed top-level dependency tree resolves, Expo can read the app configuration, and Git ignores both local environment files and `node_modules`. The original scaffold checks did not cover application behavior. For authentication, follow the phone checks in docs/AUTH_SETUP.md; a successful bundle alone does not verify live login or email delivery.
 
 On 17 October 2026, npm audit reported 22 affected dependency entries (15 high, 7 moderate) through Expo/React Native tooling, rooted in `braces`, `node-forge` and `uuid`. A compatible `npm audit fix` was applied, but these reports remain. npm's suggested forced fix would downgrade Expo to SDK 44, so it was not applied. Recheck upstream fixes before deployment; this scaffold is not a production security sign-off.
 
