@@ -70,7 +70,7 @@ export default function HomeScreen({navigation}) {
       } else if (id === "rewards") {
         navigation.navigate("Rewards");
       } else {
-        Alert.alert("My activity", "connect the activity screen next");
+        navigation.navigate("Profile", { screen: "MyActivity" });
       }
     }
   function handleViewAllBins() {

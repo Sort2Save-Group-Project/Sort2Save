@@ -3439,3 +3439,250 @@ export const myCardScreenStyles = StyleSheet.create({
     opacity: 0.7,
   },
 });
+
+
+
+// ===========================================================================
+// MyActivity styles (used by src/screens/MyActivity.jsx)
+// ===========================================================================
+
+export const myActivityStyles = StyleSheet.create({
+  background: {
+    flex: 1,
+    backgroundColor: '#E4F1E7',
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(255, 255, 255, 0.35)',
+  },
+  screen: {
+    flex: 1,
+  },
+  content: {
+    flexGrow: 1,
+    gap: 10,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    // extra space so the bottom tab bar does not cover the last rows
+    paddingBottom: 110,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  backButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  backIcon: {
+    fontSize: 28,
+    lineHeight: 30,
+    color: '#10264D',
+  },
+  headerText: {
+    flex: 1,
+  },
+  headline: {
+    fontSize: 24,
+    lineHeight: 28,
+    fontWeight: '700',
+  },
+  greenText: {
+    color: '#008F4C',
+  },
+  navyText: {
+    color: '#10264D',
+  },
+  subtitle: {
+    fontSize: 10,
+    lineHeight: 14,
+    color: '#52685F',
+  },
+  // "Total EcoPoints" pill at the top right
+  pointsPill: {
+    minHeight: 44,
+    paddingHorizontal: 10,
+    borderRadius: 22,
+    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  pointsIcon: {
+    fontSize: 18,
+  },
+  pointsLabel: {
+    fontSize: 9,
+    color: '#52685F',
+  },
+  pointsValue: {
+    fontSize: 16,
+    lineHeight: 18,
+    fontWeight: '700',
+    color: '#008F4C',
+  },
+  chevron: {
+    fontSize: 20,
+    color: '#18332A',
+  },
+  // Row of filter chips (All, Food Waste, Recycling, Paper/Card, General)
+  chipScroll: {
+    flexGrow: 0,
+  },
+  chipRow: {
+    gap: 8,
+    paddingRight: 8,
+  },
+  chip: {
+    minHeight: 36,
+    paddingHorizontal: 12,
+    borderRadius: 18,
+    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  chipSelected: {
+    backgroundColor: '#008F4C',
+  },
+  chipText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#18332A',
+  },
+  chipTextSelected: {
+    color: '#FFFFFF',
+  },
+  dot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
+  panel: {
+    padding: 12,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+  },
+  panelHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
+  panelTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  // "This Month" button that changes the period
+  periodButton: {
+    minHeight: 36,
+    paddingHorizontal: 6,
+    justifyContent: 'center',
+  },
+  periodText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#008F4C',
+  },
+  linkButton: {
+    minHeight: 36,
+    paddingHorizontal: 4,
+    justifyContent: 'center',
+  },
+  link: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#006B39',
+  },
+  // The four "Your Impact" numbers
+  impactRow: {
+    flexDirection: 'row',
+  },
+  impactItem: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  impactIconCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#D1F1D9',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  impactIcon: {
+    fontSize: 20,
+  },
+  impactValue: {
+    marginTop: 4,
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  impactLabel: {
+    fontSize: 9,
+    lineHeight: 12,
+    textAlign: 'center',
+    color: '#52685F',
+  },
+  emptyText: {
+    paddingVertical: 12,
+    fontSize: 12,
+    textAlign: 'center',
+    color: '#52685F',
+  },
+  // One row of the Recent Activity list
+  activityRow: {
+    marginTop: 6,
+    padding: 10,
+    borderRadius: 14,
+    backgroundColor: '#FFFFFF',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  activityIconCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  activityIcon: {
+    fontSize: 20,
+  },
+  activityText: {
+    flex: 1,
+  },
+  activityTitle: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#10264D',
+  },
+  activityMeta: {
+    fontSize: 10,
+    lineHeight: 14,
+    color: '#52685F',
+  },
+  activityPoints: {
+    alignItems: 'flex-end',
+  },
+  activityValue: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#008F4C',
+  },
+  activityUnit: {
+    fontSize: 9,
+    color: '#52685F',
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+});
