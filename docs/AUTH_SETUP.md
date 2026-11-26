@@ -23,7 +23,7 @@ The agreed prototype flow uses email/password signup **without email confirmatio
 
 With confirmation disabled, Supabase returns a session during signup and the app opens Home automatically. A confirmation email, code or SMTP provider is not required for this signup/login flow. Email ownership is not verified in this mode. See [Supabase's configuration documentation](https://supabase.com/docs/guides/auth/general-configuration).
 
-No custom tables or SQL migrations are needed: Supabase manages the accounts, and the signup name is saved as `user_metadata.full_name`. Names are display data, not permissions.
+Supabase Auth manages the accounts without a separate profile row. The signup name is saved as `user_metadata.full_name` for display. The `profiles` table is available for future profile editing.
 
 Existing accounts created while confirmation was enabled may still need attention. If an existing account returns `email_not_confirmed`, follow its existing confirmation link or have the project owner inspect it in Authentication → Users. Do not delete accounts to resolve this without checking their data.
 
