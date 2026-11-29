@@ -208,21 +208,33 @@ src/
   constants/         Shared values such as waste categories
 supabase/
   functions/         Future server-side AI and reward logic
-  migrations/        Future database schema changes
+  migrations/        Versioned Supabase database schema
 docs/                Project and collaboration notes
-tests/               Future tests
+tests/               Automated tests
 .github/             Pull request template
 ```
 
-Empty folders contain `.gitkeep` placeholders because Git tracks files rather than empty directories. They contain no implementation. Supabase folders reserve space only; local Supabase tooling/configuration and database services have not been initialized.
+Empty folders contain `.gitkeep` placeholders because Git tracks files rather than empty directories.
 
 ## Environment and backend boundary
 
-The root `.env.local` is ignored by Git. `.env.example` is the safe template teammates copy. Expo exposes `EXPO_PUBLIC_` values in the installed app, so these must never contain secrets. A public Supabase key is intended for client use; data access must later be controlled with authentication and Row Level Security policies.
+The root `.env.local` is ignored by Git. `.env.example` is the safe template teammates copy. Expo exposes `EXPO_PUBLIC_` values in the installed app, so these must never contain secrets. Use the Supabase publishable key in the app. Authentication and Row Level Security control what users can access.
 
 An AI key must live on the backend, not inside the mobile app. `supabase/functions/.env.example` provides a backend-only template, with an ignored `.env.local` beside it. When local functions are implemented, explicitly pass that file to the Supabase CLI; production uses Supabase function secrets. Authentication calls are implemented; the AI and reward backend remains planned.
 
-The planned backend should classify images, validate the expected QR/bin category and award points once per disposal attempt. Points and redemption balances must be updated atomically on the server; the phone should not be allowed to assign itself points. These are future implementation requirements, not completed functionality.
+### Connecting the screens to Supabase
+
+| Screen data | Supabase source |
+| --- | --- |
+| Account and display name | Supabase Auth; `profiles` is available for editable display names. When connected, the app can create the signed-in user's row using their Auth user ID as `id`. |
+| Bin directory and filters | `bins`, `bin_categories` and `waste_categories`. Store accepted waste types per bin and calculate distance using coordinates. |
+| Activity history | `disposals`, ordered by `created_at` with the newest first. |
+| EcoPoints balance and history | `ecopoints_balances` and `ecopoints_transactions`. Display zero when there is no balance row. |
+| Rewards and redemption history | `rewards` and `reward_redemptions`. Publish a reward by setting `is_active` to true. |
+
+Keep schema changes in `supabase/migrations/` so teammates can review them in Git. The SQL Editor is useful for exploring queries. Check the migration history before applying an existing migration to a shared project.
+
+The app still shows its existing placeholders until the screens are wired to these queries. The migration seeds the four waste categories only. Bin locations and reward offers can be added in Supabase's Table Editor. The phone can edit the signed-in user's profile name. Disposal, points and redemption writes require server logic. The later AI and QR flow should record the disposal and points credit in one transaction. Redemption should check the balance and record the debit in one transaction.
 
 ## Scaffold verification
 
