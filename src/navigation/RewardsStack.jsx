@@ -1,19 +1,11 @@
-﻿// IMPORTS
+// src/navigation/RewardsStack.jsx
 
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import RewardScreen from '../screens/RewardScreen';
 import InfoRewardScreen from '../screens/InfoRewardScreen';
-
-// The rewards flow lives inside the Rewards tab, so the bottom tab bar stays visible:
-// RewardScreen -> InfoReward (Reward Details)
+import HowItWorksScreen from '../screens/HowItWorksScreen';
 
 const Stack = createNativeStackNavigator();
-
-
-
-
-// Rewards stack function to return JSX describing the navigation
-
 
 export default function RewardsStack() {
   return (
@@ -23,6 +15,7 @@ export default function RewardsStack() {
     >
       <Stack.Screen name="RewardScreen" component={RewardScreen} />
       <Stack.Screen name="InfoReward" component={InfoRewardScreen} />
+      <Stack.Screen name="HowItWorks" component={HowItWorksScreen} />
     </Stack.Navigator>
   );
 }
