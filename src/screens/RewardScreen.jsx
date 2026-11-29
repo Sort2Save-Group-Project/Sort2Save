@@ -45,10 +45,9 @@ export default function RewardScreen({navigation}) {
     Alert.alert('EcoPoints', 'connect the points history screen next');
   }
 
-  function handleHowItWorks() {
-    // navigation TODO: open a short "how it works" screen
-    Alert.alert('How it works', 'connect the how it works screen next');
-  }
+function handleHowItWorks() {
+  navigation.navigate('HowItWorks');
+}
 
   function handleViewAll() {
     // API TODO: show the full list of rewards
