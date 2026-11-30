@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
-import { useAuth } from '../context/AuthContext';
-import { requireSupabase } from '../services/supabase';
+import { useRef, useState } from "react";
+import { useAuth } from "../context/AuthContext";
+import { requireSupabase } from "../services/supabase";
 // IMPORTS
 
 import {
@@ -10,32 +10,63 @@ import {
   ScrollView,
   Text,
   View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { currentUser, totalPoints, profileStats, rewards } from '../constants/PlaceholderData';
-import { profileScreenStyles as styles } from '../constants/CommonStyles';
-
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  currentUser,
+  totalPoints,
+  profileStats,
+  rewards,
+} from "../constants/PlaceholderData";
+import { profileScreenStyles as styles } from "../constants/CommonStyles";
 
 // Menu rows (fixed list, no API needed)
 const menuItems = [
-  { id: 'activity', icon: '📋', title: 'My Activity', subtitle: 'View your recycling history and points' },
-  { id: 'recent', icon: '🕒', title: 'Recent Activity', subtitle: 'See your latest disposals' },
-  { id: 'impact', icon: '🌍', title: 'My Impact', subtitle: 'See your environmental contribution' },
-  { id: 'challenges', icon: '🏅', title: 'Challenges & Badges', subtitle: 'Complete eco challenges and earn badges' },
-  { id: 'settings', icon: '⚙️', title: 'Settings', subtitle: 'App preferences, notifications and privacy' },
-  { id: 'help', icon: '❓', title: 'Help & Support', subtitle: 'Get help and answers to your questions' },
+  {
+    id: "activity",
+    icon: "📋",
+    title: "My Activity",
+    subtitle: "View your recycling history and points",
+  },
+  {
+    id: "recent",
+    icon: "🕒",
+    title: "Recent Activity",
+    subtitle: "See your latest disposals",
+  },
+  {
+    id: "impact",
+    icon: "🌍",
+    title: "My Impact",
+    subtitle: "See your environmental contribution",
+  },
+  {
+    id: "challenges",
+    icon: "🏅",
+    title: "Challenges & Badges",
+    subtitle: "Complete eco challenges and earn badges",
+  },
+  {
+    id: "settings",
+    icon: "⚙️",
+    title: "Settings",
+    subtitle: "App preferences, notifications and privacy",
+  },
+  {
+    id: "help",
+    icon: "❓",
+    title: "Help & Support",
+    subtitle: "Get help and answers to your questions",
+  },
 ];
-
-
-
 
 // Profile screen function to return JSX describing the interface
 // Identity comes from Supabase; points, stats and rewards remain demo data.
 
-
-export default function ProfileScreen({navigation}) {
+export default function ProfileScreen({ navigation }) {
   const { user } = useAuth();
-  const displayName = user?.user_metadata?.full_name || user?.email || 'Your profile';
+  const displayName =
+    user?.user_metadata?.full_name || user?.email || "Your profile";
   const [signingOut, setSigningOut] = useState(false);
   const signOutLock = useRef(false);
   async function handleSignOut() {
@@ -43,36 +74,46 @@ export default function ProfileScreen({navigation}) {
     signOutLock.current = true;
     setSigningOut(true);
     try {
-      const { error } = await requireSupabase().auth.signOut({ scope: 'local' });
+      const { error } = await requireSupabase().auth.signOut({
+        scope: "local",
+      });
       if (error) throw error;
-    } catch (error) { Alert.alert('Could not sign out', error.message || 'Please try again.'); }
-    finally { signOutLock.current = false; setSigningOut(false); }
+    } catch (error) {
+      Alert.alert("Could not sign out", error.message || "Please try again.");
+    } finally {
+      signOutLock.current = false;
+      setSigningOut(false);
+    }
   }
   // The first four popular rewards are shown in the "Rewards Preview" row
-  const previewRewards = rewards.filter((reward) => reward.section === 'popular').slice(0, 4);
+  const previewRewards = rewards
+    .filter((reward) => reward.section === "popular")
+    .slice(0, 4);
 
   function handleHowItWorks() {
-    // navigation TODO: open a short "how it works" screen
-    Alert.alert('How it works', 'connect the how it works screen next');
+    navigation.navigate("HowItWorksScreen");
   }
 
   function handleMenuItem(item) {
     // navigation TODO: open each screen (MyActivity, impact, challenges, settings, help).
-    Alert.alert(item.title, 'connect the ' + item.title + ' screen next');
+    Alert.alert(item.title, "connect the " + item.title + " screen next");
   }
 
   function handleViewAllRewards() {
-    navigation.navigate('Rewards');
+    navigation.navigate("Rewards");
   }
 
   function handleReward(reward) {
     // Opens the Reward Details screen inside the Rewards tab
-    navigation.navigate('Rewards', { screen: 'InfoReward', params: { reward } });
+    navigation.navigate("Rewards", {
+      screen: "InfoReward",
+      params: { reward },
+    });
   }
 
   return (
     <ImageBackground
-      source={require('../../assets/images/welcome-background.png')}
+      source={require("../../assets/images/welcome-background.png")}
       style={styles.background}
       resizeMode="cover"
     >
@@ -89,27 +130,51 @@ export default function ProfileScreen({navigation}) {
               <Text style={styles.avatarText}>{displayName.charAt(0)}</Text>
             </View>
             <View style={styles.headerText}>
-              <Text accessibilityRole="header" style={styles.headline}>{displayName}</Text>
+              <Text accessibilityRole="header" style={styles.headline}>
+                {displayName}
+              </Text>
               <Text style={styles.description}>{currentUser.tagline}</Text>
             </View>
           </View>
 
           <Text style={styles.description}>{user?.email}</Text>
-          <Pressable accessibilityRole="button" disabled={signingOut} onPress={handleSignOut}
-            style={{ padding: 16, backgroundColor: '#008F4C', borderRadius: 12, marginVertical: 12 }}>
-            <Text style={{ color: 'white', textAlign: 'center', fontWeight: '600' }}>{signingOut ? 'Signing out…' : 'Log out'}</Text>
+          <Pressable
+            accessibilityRole="button"
+            disabled={signingOut}
+            onPress={handleSignOut}
+            style={{
+              padding: 16,
+              backgroundColor: "#008F4C",
+              borderRadius: 12,
+              marginVertical: 12,
+            }}
+          >
+            <Text
+              style={{ color: "white", textAlign: "center", fontWeight: "600" }}
+            >
+              {signingOut ? "Signing out…" : "Log out"}
+            </Text>
           </Pressable>
-          <Text style={styles.description}>Points, rewards and impact below are demo data.</Text>
+          <Text style={styles.description}>
+            Points, rewards and impact below are demo data.
+          </Text>
           <View style={styles.pointsCard}>
-            <Text accessible={false} style={styles.pointsIcon}>🌱</Text>
+            <Text accessible={false} style={styles.pointsIcon}>
+              🌱
+            </Text>
             <View style={styles.pointsText}>
               <Text style={styles.pointsLabel}>Total EcoPoints</Text>
-              <Text style={styles.pointsValue}>{totalPoints.toLocaleString('en-GB')}</Text>
+              <Text style={styles.pointsValue}>
+                {totalPoints.toLocaleString("en-GB")}
+              </Text>
             </View>
             <Pressable
               accessibilityRole="button"
               onPress={handleHowItWorks}
-              style={({ pressed }) => [styles.smallButton, pressed && styles.pressed]}
+              style={({ pressed }) => [
+                styles.smallButton,
+                pressed && styles.pressed,
+              ]}
             >
               <Text style={styles.smallButtonText}>How it works ›</Text>
             </Pressable>
@@ -119,7 +184,9 @@ export default function ProfileScreen({navigation}) {
             <View style={styles.statRow}>
               {profileStats.map((stat) => (
                 <View key={stat.id} style={styles.stat}>
-                  <Text accessible={false} style={styles.statIcon}>{stat.icon}</Text>
+                  <Text accessible={false} style={styles.statIcon}>
+                    {stat.icon}
+                  </Text>
                   <Text style={styles.statValue}>{stat.value}</Text>
                   <Text style={styles.statLabel}>{stat.label}</Text>
                 </View>
@@ -127,16 +194,24 @@ export default function ProfileScreen({navigation}) {
             </View>
 
             <View style={styles.levelRow}>
-              <Text accessible={false} style={styles.levelIcon}>🏆</Text>
+              <Text accessible={false} style={styles.levelIcon}>
+                🏆
+              </Text>
               <View style={styles.levelText}>
-                <Text style={styles.levelName}>Your Level: {currentUser.level}</Text>
+                <Text style={styles.levelName}>
+                  Your Level: {currentUser.level}
+                </Text>
                 <View style={styles.progressTrack}>
                   <View
-                    style={[styles.progressFill, { width: currentUser.levelProgress * 100 + '%' }]}
+                    style={[
+                      styles.progressFill,
+                      { width: currentUser.levelProgress * 100 + "%" },
+                    ]}
                   />
                 </View>
                 <Text style={styles.levelHint}>
-                  {currentUser.pointsToNextLevel} points to Level {currentUser.nextLevel}
+                  {currentUser.pointsToNextLevel} points to Level{" "}
+                  {currentUser.nextLevel}
                 </Text>
               </View>
             </View>
@@ -155,21 +230,31 @@ export default function ProfileScreen({navigation}) {
                 ]}
               >
                 <View style={styles.menuIcon}>
-                  <Text accessible={false} style={styles.menuIconText}>{item.icon}</Text>
+                  <Text accessible={false} style={styles.menuIconText}>
+                    {item.icon}
+                  </Text>
                 </View>
                 <View style={styles.menuText}>
                   <Text style={styles.menuTitle}>{item.title}</Text>
                   <Text style={styles.menuSubtitle}>{item.subtitle}</Text>
                 </View>
-                <Text accessible={false} style={styles.chevron}>›</Text>
+                <Text accessible={false} style={styles.chevron}>
+                  ›
+                </Text>
               </Pressable>
             ))}
           </View>
 
           <View style={styles.panel}>
             <View style={styles.panelHeader}>
-              <Text accessibilityRole="header" style={styles.panelTitle}>Rewards Preview</Text>
-              <Pressable accessibilityRole="button" onPress={handleViewAllRewards} style={styles.linkButton}>
+              <Text accessibilityRole="header" style={styles.panelTitle}>
+                Rewards Preview
+              </Text>
+              <Pressable
+                accessibilityRole="button"
+                onPress={handleViewAllRewards}
+                style={styles.linkButton}
+              >
                 <Text style={styles.link}>View all ›</Text>
               </Pressable>
             </View>
@@ -179,14 +264,28 @@ export default function ProfileScreen({navigation}) {
                 <Pressable
                   key={reward.id}
                   accessibilityRole="button"
-                  accessibilityLabel={reward.name + ', ' + reward.points + ' EcoPoints'}
+                  accessibilityLabel={
+                    reward.name + ", " + reward.points + " EcoPoints"
+                  }
                   onPress={() => handleReward(reward)}
-                  style={({ pressed }) => [styles.previewCard, pressed && styles.pressed]}
+                  style={({ pressed }) => [
+                    styles.previewCard,
+                    pressed && styles.pressed,
+                  ]}
                 >
-                  <View style={[styles.previewImage, { backgroundColor: reward.color }]}>
-                    <Text accessible={false} style={styles.previewIcon}>{reward.icon}</Text>
+                  <View
+                    style={[
+                      styles.previewImage,
+                      { backgroundColor: reward.color },
+                    ]}
+                  >
+                    <Text accessible={false} style={styles.previewIcon}>
+                      {reward.icon}
+                    </Text>
                   </View>
-                  <Text numberOfLines={1} style={styles.previewName}>{reward.name}</Text>
+                  <Text numberOfLines={1} style={styles.previewName}>
+                    {reward.name}
+                  </Text>
                   <Text style={styles.previewPoints}>🌱 {reward.points}</Text>
                 </Pressable>
               ))}
