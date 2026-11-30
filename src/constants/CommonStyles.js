@@ -2548,6 +2548,12 @@ export const progressStepsStyles = StyleSheet.create({
 // ===========================================================================
 
 export const rewardScreenStyles = StyleSheet.create({
+  messageText: {
+    paddingVertical: 16,
+    fontSize: 13,
+    textAlign: 'center',
+    color: '#52685F',
+  },
   background: {
     flex: 1,
     backgroundColor: '#E4F1E7',

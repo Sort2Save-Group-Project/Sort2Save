@@ -2,7 +2,8 @@
 
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { totalPoints, rewards } from '../constants/PlaceholderData';
+import useLoad from '../hooks/useLoad';
+import { fetchBalance } from '../services/pointsService';
 import { infoRewardScreenStyles as styles } from '../constants/CommonStyles';
 
 
@@ -13,8 +14,9 @@ import { infoRewardScreenStyles as styles } from '../constants/CommonStyles';
 
 
 export default function InfoRewardScreen({navigation, route}) {
-  // If the screen is opened without a reward (for testing), show the first placeholder reward
-  const reward = route.params && route.params.reward ? route.params.reward : rewards[2];
+  // The reward is passed in from the Rewards screen. The balance is loaded fresh from Supabase.
+  const reward = route.params ? route.params.reward : null;
+  const { data: totalPoints } = useLoad(fetchBalance, 0);
 
   function handleBack() {
     navigation.goBack();
@@ -51,6 +53,25 @@ export default function InfoRewardScreen({navigation, route}) {
           },
         },
       ]
+    );
+  }
+
+  // Opened without a reward (for example by mistake): show a short message instead of crashing
+  if (!reward) {
+    return (
+      <SafeAreaView style={styles.screen}>
+        <View style={styles.body}>
+          <Text accessibilityRole="header" style={styles.title}>Reward not found</Text>
+          <Text style={styles.description}>Go back and choose a reward from the list.</Text>
+          <Pressable
+            accessibilityRole="button"
+            onPress={handleBack}
+            style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
+          >
+            <Text style={styles.primaryButtonText}>Go back</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
     );
   }
 

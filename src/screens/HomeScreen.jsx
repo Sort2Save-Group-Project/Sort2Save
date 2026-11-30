@@ -11,30 +11,32 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import useLoad from '../hooks/useLoad';
+import { fetchBalance } from '../services/pointsService';
+import { fetchActivities } from '../services/activityService';
+import { fetchBins } from '../services/binService';
 import { homeScreenStyles as styles } from '../constants/CommonStyles';
 
 
-// PLACEHOLDER DATA
-// Everything below is fake data so the design works without a backend.
-// Search for "API TODO" to find what the Supabase developer needs to connect.
-// Put the Supabase calls in src/services/, and keep points read-only on the phone.
+// The name, points, bins and recent activity come from Supabase (see src/services).
+// hasUnread and the level numbers are still placeholders: there is no table for them yet.
 
 // Display name comes from the authenticated Supabase user.
 
-// API TODO 2: get points, points to next level, next level and progress (0 to 1) from the server
-const points = { total: 1500, toNextLevel: 800, nextLevel: 4, progress: 0.65 };
+
 
 // API TODO 3: true if the user has unread rows in the notifications table
 const hasUnread = true;
 
-// API TODO 4: get the nearest smart bin and its distance in metres (needs the user's location)
-const nearestBin = { name: 'Eldon Square', distance: 120 };
 
-// API TODO 5: get the latest disposals for this user, newest first (title, place, time, points)
-const activities = [
-  { id: 'food', icon: '🍎', title: 'Food Waste Disposed', place: 'City Centre Station', time: 'Today 10:00 AM', points: 10 },
-  { id: 'recycling', icon: '♻️', title: 'Recycling Disposed', place: 'Eldon Square', time: 'Today 3:00 PM', points: 10 },
-];
+
+
+
+// API TODO: levels are not in the database yet, so these numbers stay as placeholders
+const level = { toNextLevel: 800, nextLevel: 4, progress: 0.65 };
+
+// Loads the three latest disposals (defined here so it stays the same between renders)
+const loadRecent = () => fetchActivities(3);
 
 const quickActions = [
   { id: "activity", icon: "📈", label: "My activity" },
@@ -50,6 +52,11 @@ const quickActions = [
 
 
 export default function HomeScreen({navigation}) {
+  const { data: balance } = useLoad(fetchBalance, 0);
+  const { data: activities } = useLoad(loadRecent, []);
+  const { data: bins } = useLoad(fetchBins, []);
+  const nearestBin = bins[0] || { name: 'No bins found', address: '' };
+
   const { user } = useAuth();
   const displayName = user?.user_metadata?.full_name || user?.email || 'there';
 
@@ -141,14 +148,14 @@ export default function HomeScreen({navigation}) {
                 <Text accessible={false} style={styles.pointsIconText}>🌱</Text>
               </View>
               <Text style={styles.pointsLabel}>Your Points</Text>
-              <Text style={styles.pointsValue}>{points.total.toLocaleString('en-GB')}</Text>
+              <Text style={styles.pointsValue}>{balance.toLocaleString('en-GB')}</Text>
             </View>
 
             <Text style={styles.progressLabel}>
-              {points.toNextLevel} points to Level {points.nextLevel}
+              {level.toNextLevel} points to Level {level.nextLevel}
             </Text>
             <View style={styles.progressTrack}>
-              <View style={[styles.progressFill, { width: points.progress * 100 + '%' }]} />
+              <View style={[styles.progressFill, { width: level.progress * 100 + '%' }]} />
             </View>
           </View>
 
@@ -186,7 +193,7 @@ export default function HomeScreen({navigation}) {
 
               <View style={styles.binInfo}>
                 <Text style={styles.binName}>{nearestBin.name}</Text>
-                <Text style={styles.description}>📍 {nearestBin.distance} m away</Text>
+                <Text style={styles.description}>📍 {nearestBin.address || 'Smart bin'}</Text>
                 <Pressable
                   accessibilityRole="button"
                   onPress={handleGetDirections}

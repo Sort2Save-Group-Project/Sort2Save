@@ -12,13 +12,24 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import {
-  currentUser,
-  totalPoints,
-  profileStats,
-  rewards,
-} from "../constants/PlaceholderData";
+import useLoad from '../hooks/useLoad';
+import { fetchBalance } from '../services/pointsService';
+import { fetchDisplayName } from '../services/profileService';
+import { fetchRewards } from '../services/rewardService';
+import { fetchImpact } from '../services/activityService';
 import { profileScreenStyles as styles } from "../constants/CommonStyles";
+
+// API TODO: levels are not in the database yet, so these stay as placeholders
+const level = {
+  name: 'Eco Champion',
+  nextLevel: 4,
+  pointsToNextLevel: 800,
+  progress: 0.65,
+  tagline: 'Making a difference, one item at a time',
+};
+
+// Loads the all-time impact numbers (defined here so it stays the same between renders)
+const loadAllTimeImpact = () => fetchImpact('All Time');
 
 // Menu rows (fixed list, no API needed)
 const menuItems = [
@@ -65,8 +76,18 @@ const menuItems = [
 
 export default function ProfileScreen({ navigation }) {
   const { user } = useAuth();
-  const displayName =
-    user?.user_metadata?.full_name || user?.email || "Your profile";
+  const { data: savedName } = useLoad(fetchDisplayName, '');
+  const { data: totalPoints } = useLoad(fetchBalance, 0);
+  const { data: rewards } = useLoad(fetchRewards, []);
+  const { data: impact } = useLoad(loadAllTimeImpact, { disposals: 0, pointsEarned: 0 });
+  const displayName = savedName || user?.user_metadata?.full_name || user?.email || 'Your profile';
+  // There is no weight column in the database yet, so waste and CO2 show a dash
+  const profileStats = [
+    { id: 'items', icon: '♻️', value: String(impact.disposals), label: 'Items Recycled' },
+    { id: 'points', icon: '🌱', value: String(impact.pointsEarned), label: 'EcoPoints Earned' },
+    { id: 'waste', icon: '🗑️', value: '—', label: 'Waste Diverted' },
+    { id: 'co2', icon: '🌿', value: '—', label: 'CO₂ Saved' },
+  ];
   const [signingOut, setSigningOut] = useState(false);
   const signOutLock = useRef(false);
   async function handleSignOut() {
@@ -133,7 +154,7 @@ export default function ProfileScreen({ navigation }) {
               <Text accessibilityRole="header" style={styles.headline}>
                 {displayName}
               </Text>
-              <Text style={styles.description}>{currentUser.tagline}</Text>
+              <Text style={styles.description}>{level.tagline}</Text>
             </View>
           </View>
 
@@ -199,19 +220,19 @@ export default function ProfileScreen({ navigation }) {
               </Text>
               <View style={styles.levelText}>
                 <Text style={styles.levelName}>
-                  Your Level: {currentUser.level}
+                  Your Level: {level.name}
                 </Text>
                 <View style={styles.progressTrack}>
                   <View
                     style={[
                       styles.progressFill,
-                      { width: currentUser.levelProgress * 100 + "%" },
+                      { width: level.progress * 100 + "%" },
                     ]}
                   />
                 </View>
                 <Text style={styles.levelHint}>
-                  {currentUser.pointsToNextLevel} points to Level{" "}
-                  {currentUser.nextLevel}
+                  {level.pointsToNextLevel} points to Level{" "}
+                  {level.nextLevel}
                 </Text>
               </View>
             </View>
