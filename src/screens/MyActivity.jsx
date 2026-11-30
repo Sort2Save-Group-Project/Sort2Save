@@ -1,6 +1,6 @@
 // IMPORTS
 
-import { useState } from "react";
+import { useCallback, useState } from 'react';
 import {
   Alert,
   ImageBackground,
@@ -8,123 +8,59 @@ import {
   ScrollView,
   Text,
   View,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { totalPoints } from "../constants/PlaceholderData";
-import { myActivityStyles as styles } from "../constants/CommonStyles";
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import useLoad from '../hooks/useLoad';
+import { fetchBalance } from '../services/pointsService';
+import { fetchActivities, fetchImpact } from '../services/activityService';
+import { myActivityStyles as styles } from '../constants/CommonStyles';
 
-// PLACEHOLDER DATA
-// Everything below is fake data so the design works without a backend.
-// Search for "API TODO" to find what the Supabase developer needs to connect.
-// Put the Supabase calls in src/services/ (for example activityService.js).
+
+// The disposals, impact numbers and points come from Supabase (see src/services/activityService.js
+// and pointsService.js). The loading, error and empty messages are shown while they load.
 
 // Filter chips and the look of each waste type (fixed list, no API needed)
 const types = [
-  { id: "all", label: "All", color: "#008F4C" },
-  {
-    id: "food",
-    label: "Food Waste",
-    color: "#2E9E5B",
-    icon: "🍎",
-    iconBackground: "#D1F1D9",
-    title: "Food Waste Disposed",
-  },
-  {
-    id: "recycling",
-    label: "Recycling",
-    color: "#3B82F6",
-    icon: "♻️",
-    iconBackground: "#D6E6FA",
-    title: "Recycling Disposed",
-  },
-  {
-    id: "paper",
-    label: "Paper/Card",
-    color: "#E0A33A",
-    icon: "📄",
-    iconBackground: "#F3E2C0",
-    title: "Paper/Card Disposed",
-  },
-  {
-    id: "general",
-    label: "General",
-    color: "#4B5563",
-    icon: "🗑️",
-    iconBackground: "#D5D9DE",
-    title: "General Waste Disposed",
-  },
+  { id: 'all', label: 'All', color: '#008F4C' },
+  { id: 'food', label: 'Food Waste', color: '#2E9E5B', icon: '🍎', iconBackground: '#D1F1D9', title: 'Food Waste Disposed' },
+  { id: 'recycling', label: 'Recycling', color: '#3B82F6', icon: '♻️', iconBackground: '#D6E6FA', title: 'Recycling Disposed' },
+  { id: 'paper', label: 'Paper/Card', color: '#E0A33A', icon: '📄', iconBackground: '#F3E2C0', title: 'Paper/Card Disposed' },
+  { id: 'general', label: 'General', color: '#4B5563', icon: '🗑️', iconBackground: '#D5D9DE', title: 'General Waste Disposed' },
 ];
 
 // The options of the "This Month" button. Tapping it moves to the next one.
-const periods = ["This Month", "This Week", "All Time"];
+const periods = ['This Month', 'This Week', 'All Time'];
 
-// API TODO 1: the user's impact numbers for the chosen period, calculated by the server.
-// Fields needed: disposals (count), ecoPointsEarned, foodSavedKg and treesEquivalent.
-// For now the same numbers are shown for every period.
-const impact = [
-  { id: "disposals", icon: "♻️", value: "12", label: "Disposals" },
-  { id: "points", icon: "🌱", value: "120", label: "EcoPoints Earned" },
-  { id: "food", icon: "🍎", value: "10kg", label: "Food Saved" },
-  { id: "trees", icon: "🌳", value: "3", label: "Trees Equivalent" },
-];
+// Loads the user's disposals (this function stays the same between renders)
+const loadActivities = () => fetchActivities(50);
 
-// API TODO 2: the user's disposals, newest first, from a disposals / points ledger table.
-// Fields needed: id, type ('food', 'recycling', 'paper' or 'general'), place, time
-// (a ready-made label such as "Today, 10:00 PM" or a timestamp) and points.
-const activities = [
-  {
-    id: "a1",
-    type: "food",
-    place: "Eldon Square",
-    time: "Today, 10:00 PM",
-    points: 10,
-  },
-  {
-    id: "a2",
-    type: "recycling",
-    place: "Eldon Square",
-    time: "Today, 10:00 PM",
-    points: 10,
-  },
-  {
-    id: "a3",
-    type: "paper",
-    place: "Eldon Square",
-    time: "Today, 10:00 PM",
-    points: 10,
-  },
-  {
-    id: "a4",
-    type: "general",
-    place: "Eldon Square",
-    time: "Today, 10:00 PM",
-    points: 10,
-  },
-  {
-    id: "a5",
-    type: "food",
-    place: "Eldon Square",
-    time: "Today, 10:00 PM",
-    points: 10,
-  },
-  {
-    id: "a6",
-    type: "recycling",
-    place: "Eldon Square",
-    time: "Today, 10:00 PM",
-    points: 10,
-  },
-];
+
+
 
 // My activity screen function to return JSX describing the interface
 
-export default function MyActivity({ navigation }) {
-  const [selectedType, setSelectedType] = useState("all");
+
+export default function MyActivity({navigation}) {
+  const [selectedType, setSelectedType] = useState('all');
   const [periodIndex, setPeriodIndex] = useState(0);
+
+  // Real data from Supabase
+  const { data: totalPoints } = useLoad(fetchBalance, 0);
+  const { data: activities, loading, error } = useLoad(loadActivities, []);
+  const loadImpact = useCallback(() => fetchImpact(periods[periodIndex]), [periodIndex]);
+  const { data: impactData } = useLoad(loadImpact, { disposals: 0, pointsEarned: 0 });
+
+  // There is no weight column in the database yet, so food saved and trees show a dash
+  const impact = [
+    { id: 'disposals', icon: '♻️', value: String(impactData.disposals), label: 'Disposals' },
+    { id: 'points', icon: '🌱', value: String(impactData.pointsEarned), label: 'EcoPoints Earned' },
+    { id: 'food', icon: '🍎', value: '—', label: 'Food Saved' },
+    { id: 'trees', icon: '🌳', value: '—', label: 'Trees Equivalent' },
+  ];
 
   // Show only the disposals of the chosen waste type
   const visibleActivities = activities.filter(
-    (item) => selectedType === "all" || item.type === selectedType,
+    (item) => selectedType === 'all' || item.type === selectedType
   );
 
   function handleBack() {
@@ -133,33 +69,33 @@ export default function MyActivity({ navigation }) {
     if (navigation.canGoBack()) {
       navigation.goBack();
     } else {
-      navigation.navigate("Home");
+      navigation.navigate('Home');
     }
   }
 
   function handleTotalPoints() {
     // API TODO: open the points history screen
-    Alert.alert("EcoPoints", "connect the points history screen next");
+    Alert.alert('EcoPoints', 'connect the points history screen next');
   }
 
   function handlePeriod() {
-    // API TODO 1: reload the impact numbers for the new period
+    // the impact numbers reload by themselves when the period changes
     setPeriodIndex((current) => (current + 1) % periods.length);
   }
 
   function handleViewAll() {
     // API TODO 2: show the full activity history (with paging for long lists)
-    Alert.alert("Recent Activity", "connect the full activity history next");
+    Alert.alert('Recent Activity', 'connect the full activity history next');
   }
 
   function handleActivity(item) {
     // navigation TODO: open a details screen for this disposal
-    Alert.alert("Disposal", "connect the disposal details screen next");
+    Alert.alert('Disposal', 'connect the disposal details screen next');
   }
 
   return (
     <ImageBackground
-      source={require("../../assets/images/welcome-background.png")}
+      source={require('../../assets/images/welcome-background.png')}
       style={styles.background}
       resizeMode="cover"
     >
@@ -175,14 +111,9 @@ export default function MyActivity({ navigation }) {
               accessibilityRole="button"
               accessibilityLabel="Go back"
               onPress={handleBack}
-              style={({ pressed }) => [
-                styles.backButton,
-                pressed && styles.pressed,
-              ]}
+              style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
             >
-              <Text accessible={false} style={styles.backIcon}>
-                ‹
-              </Text>
+              <Text accessible={false} style={styles.backIcon}>‹</Text>
             </Pressable>
 
             <View style={styles.headerText}>
@@ -197,25 +128,16 @@ export default function MyActivity({ navigation }) {
 
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={"Total EcoPoints " + totalPoints}
+              accessibilityLabel={'Total EcoPoints ' + totalPoints}
               onPress={handleTotalPoints}
-              style={({ pressed }) => [
-                styles.pointsPill,
-                pressed && styles.pressed,
-              ]}
+              style={({ pressed }) => [styles.pointsPill, pressed && styles.pressed]}
             >
-              <Text accessible={false} style={styles.pointsIcon}>
-                🌱
-              </Text>
+              <Text accessible={false} style={styles.pointsIcon}>🌱</Text>
               <View>
                 <Text style={styles.pointsLabel}>Total EcoPoints</Text>
-                <Text style={styles.pointsValue}>
-                  {totalPoints.toLocaleString("en-GB")}
-                </Text>
+                <Text style={styles.pointsValue}>{totalPoints.toLocaleString('en-GB')}</Text>
               </View>
-              <Text accessible={false} style={styles.chevron}>
-                ›
-              </Text>
+              <Text accessible={false} style={styles.chevron}>›</Text>
             </Pressable>
           </View>
 
@@ -239,17 +161,10 @@ export default function MyActivity({ navigation }) {
                     pressed && styles.pressed,
                   ]}
                 >
-                  {type.id !== "all" && (
-                    <View
-                      style={[styles.dot, { backgroundColor: type.color }]}
-                    />
+                  {type.id !== 'all' && (
+                    <View style={[styles.dot, { backgroundColor: type.color }]} />
                   )}
-                  <Text
-                    style={[
-                      styles.chipText,
-                      selected && styles.chipTextSelected,
-                    ]}
-                  >
+                  <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
                     {type.label}
                   </Text>
                 </Pressable>
@@ -259,12 +174,10 @@ export default function MyActivity({ navigation }) {
 
           <View style={styles.panel}>
             <View style={styles.panelHeader}>
-              <Text accessibilityRole="header" style={styles.panelTitle}>
-                Your Impact
-              </Text>
+              <Text accessibilityRole="header" style={styles.panelTitle}>Your Impact</Text>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={"Period: " + periods[periodIndex]}
+                accessibilityLabel={'Period: ' + periods[periodIndex]}
                 onPress={handlePeriod}
                 style={styles.periodButton}
               >
@@ -276,9 +189,7 @@ export default function MyActivity({ navigation }) {
               {impact.map((stat) => (
                 <View key={stat.id} style={styles.impactItem}>
                   <View style={styles.impactIconCircle}>
-                    <Text accessible={false} style={styles.impactIcon}>
-                      {stat.icon}
-                    </Text>
+                    <Text accessible={false} style={styles.impactIcon}>{stat.icon}</Text>
                   </View>
                   <Text style={styles.impactValue}>{stat.value}</Text>
                   <Text style={styles.impactLabel}>{stat.label}</Text>
@@ -289,22 +200,16 @@ export default function MyActivity({ navigation }) {
 
           <View style={styles.panel}>
             <View style={styles.panelHeader}>
-              <Text accessibilityRole="header" style={styles.panelTitle}>
-                Recent Activity
-              </Text>
-              <Pressable
-                accessibilityRole="button"
-                onPress={handleViewAll}
-                style={styles.linkButton}
-              >
+              <Text accessibilityRole="header" style={styles.panelTitle}>Recent Activity</Text>
+              <Pressable accessibilityRole="button" onPress={handleViewAll} style={styles.linkButton}>
                 <Text style={styles.link}>View all ›</Text>
               </Pressable>
             </View>
 
-            {visibleActivities.length === 0 && (
-              <Text style={styles.emptyText}>
-                No activity for this waste type yet.
-              </Text>
+            {loading && <Text style={styles.emptyText}>Loading your activity…</Text>}
+            {!loading && error !== '' && <Text style={styles.emptyText}>{error}</Text>}
+            {!loading && error === '' && visibleActivities.length === 0 && (
+              <Text style={styles.emptyText}>No activity for this waste type yet.</Text>
             )}
 
             {visibleActivities.map((item) => {
@@ -314,20 +219,10 @@ export default function MyActivity({ navigation }) {
                   key={item.id}
                   accessibilityRole="button"
                   onPress={() => handleActivity(item)}
-                  style={({ pressed }) => [
-                    styles.activityRow,
-                    pressed && styles.pressed,
-                  ]}
+                  style={({ pressed }) => [styles.activityRow, pressed && styles.pressed]}
                 >
-                  <View
-                    style={[
-                      styles.activityIconCircle,
-                      { backgroundColor: type.iconBackground },
-                    ]}
-                  >
-                    <Text accessible={false} style={styles.activityIcon}>
-                      {type.icon}
-                    </Text>
+                  <View style={[styles.activityIconCircle, { backgroundColor: type.iconBackground }]}>
+                    <Text accessible={false} style={styles.activityIcon}>{type.icon}</Text>
                   </View>
 
                   <View style={styles.activityText}>
@@ -340,9 +235,7 @@ export default function MyActivity({ navigation }) {
                     <Text style={styles.activityValue}>+{item.points}</Text>
                     <Text style={styles.activityUnit}>EcoPoints</Text>
                   </View>
-                  <Text accessible={false} style={styles.chevron}>
-                    ›
-                  </Text>
+                  <Text accessible={false} style={styles.chevron}>›</Text>
                 </Pressable>
               );
             })}

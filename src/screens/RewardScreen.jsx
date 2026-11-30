@@ -1,6 +1,6 @@
 // IMPORTS
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   Alert,
   ImageBackground,
@@ -10,7 +10,9 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { totalPoints, rewards } from '../constants/PlaceholderData';
+import { useFocusEffect } from '@react-navigation/native';
+import { fetchRewards } from '../services/rewardService';
+import { fetchBalance } from '../services/pointsService';
 import { rewardScreenStyles as styles } from '../constants/CommonStyles';
 
 
@@ -24,6 +26,7 @@ const categories = [
 ];
 
 // The three sections of the screen. cardWidth fits 4, 3 or 2 cards in a row.
+// The ids must match the "section" values in the Supabase rewards table.
 const sections = [
   { id: 'popular', title: 'Popular Rewards', cardWidth: '23%', showViewAll: true },
   { id: 'bills', title: 'Bill Offsets', cardWidth: '31.5%', showViewAll: false },
@@ -34,29 +37,66 @@ const sections = [
 
 
 // Reward screen function to return JSX describing the interface
-// The points and the rewards list are placeholders from src/constants/PlaceholderData.js
+// The rewards come from the Supabase "rewards" table and the points from "ecopoints_balances".
 
 
 export default function RewardScreen({navigation}) {
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [rewards, setRewards] = useState([]);
+  const [totalPoints, setTotalPoints] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState('');
+
+  // Load the data every time this tab is opened, so the points are always up to date
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+
+      async function load() {
+        try {
+          const [rewardRows, balance] = await Promise.all([fetchRewards(), fetchBalance()]);
+          if (!cancelled) {
+            setRewards(rewardRows);
+            setTotalPoints(balance);
+            setErrorMessage('');
+          }
+        } catch (error) {
+          if (!cancelled) {
+            setErrorMessage(error.message || 'Could not load the rewards. Please try again.');
+          }
+        } finally {
+          if (!cancelled) {
+            setLoading(false);
+          }
+        }
+      }
+
+      load();
+
+      return () => {
+        cancelled = true;
+      };
+    }, [])
+  );
 
   function handleTotalPoints() {
-    // API TODO: open the points history screen
+    // API TODO: open the points history screen (reads ecopoints_transactions)
     Alert.alert('EcoPoints', 'connect the points history screen next');
   }
 
-function handleHowItWorks() {
-  navigation.navigate('HowItWorks');
-}
+  function handleHowItWorks() {
+    // navigation TODO: open the How it works screen
+    Alert.alert('How it works', 'connect the how it works screen next');
+  }
 
   function handleViewAll() {
-    // API TODO: show the full list of rewards
+    // navigation TODO: show the full list of rewards
     Alert.alert('Popular Rewards', 'connect the full rewards list next');
   }
 
   function handleReward(reward) {
     // Opens the Reward Details screen (InfoRewardScreen) for the chosen reward
-    navigation.navigate('InfoReward', { reward });
+    navigation.navigate('InfoReward', { reward, balance: totalPoints });
   }
 
   return (
@@ -128,6 +168,16 @@ function handleHowItWorks() {
             <Text accessible={false} style={styles.bannerEmoji}>🎁</Text>
           </View>
 
+          {loading && <Text style={styles.messageText}>Loading rewards…</Text>}
+
+          {!loading && errorMessage !== '' && (
+            <Text style={styles.messageText}>{errorMessage}</Text>
+          )}
+
+          {!loading && errorMessage === '' && rewards.length === 0 && (
+            <Text style={styles.messageText}>No rewards are available right now.</Text>
+          )}
+
           {sections.map((section) => {
             const items = rewards.filter(
               (reward) =>
@@ -163,7 +213,7 @@ function handleHowItWorks() {
                         pressed && styles.pressed,
                       ]}
                     >
-                      {/* API TODO: show the reward image (imageUrl) here instead of the icon */}
+                      {/* TODO: show the picture (reward.imageUrl) here when the rewards have images */}
                       <View style={[styles.cardImage, { backgroundColor: reward.color }]}>
                         <Text accessible={false} style={styles.cardIcon}>{reward.icon}</Text>
                       </View>

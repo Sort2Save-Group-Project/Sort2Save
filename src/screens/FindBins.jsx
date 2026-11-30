@@ -5,19 +5,18 @@ import {
   Alert,
   ImageBackground,
   Pressable,
-  ScrollView,
+  ScrollView,
   Text,
   TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import useLoad from '../hooks/useLoad';
+import { fetchBins } from '../services/binService';
 import { findBinsStyles as styles } from '../constants/CommonStyles';
 
 
-// PLACEHOLDER DATA
-// Everything below is fake data so the design works without a backend.
-// Search for "API TODO" to find what the Supabase developer needs to connect.
-// Put the Supabase calls in src/services/ (for example binService.js).
+// The bins come from Supabase (see src/services/binService.js).
 
 // Filter buttons (fixed list, no API needed). The colour is also used for the bin type dots.
 const filters = [
@@ -28,17 +27,8 @@ const filters = [
   { id: 'general', label: 'General', color: '#4B5563' },
 ];
 
-// API TODO 1: get the smart bins near the user, nearest first.
-// Call: ask the phone for its location (needs the expo-location package, not installed yet),
-// then call a Supabase RPC that returns bins sorted by distance (PostGIS or similar).
-// Fields needed: id, name, distance (metres), types (list of 'food', 'recycling', 'paper', 'general'),
-// latitude, longitude. The x and y values below only place the pins on the fake map.
-const bins = [
-  { id: 'bin-1', name: 'Eldon Square', distance: 150, types: ['food', 'recycling', 'paper', 'general'], x: '40%', y: '16%' },
-  { id: 'bin-2', name: 'Central Station', distance: 320, types: ['food', 'recycling', 'general'], x: '80%', y: '46%' },
-  { id: 'bin-3', name: 'Grey Street', distance: 480, types: ['recycling', 'paper'], x: '10%', y: '58%' },
-  { id: 'bin-4', name: 'Quayside', distance: 760, types: ['food', 'general'], x: '62%', y: '72%' },
-];
+// Distance from the user is not shown yet: it needs the phone's location (expo-location)
+// and a map package. For now each bin shows its address instead.
 
 
 
@@ -49,11 +39,26 @@ const bins = [
 export default function FindBins({navigation}) {
   const [search, setSearch] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('all');
+  const { data: bins, loading, error } = useLoad(fetchBins, []);
 
   // Show only the bins that accept the chosen waste type
   const visibleBins = bins.filter(
     (bin) => selectedFilter === 'all' || bin.types.includes(selectedFilter)
   );
+
+  // The map is still a picture, so each pin is placed by its latitude and longitude
+  // relative to the other bins. A real map package replaces this later.
+  function pinPosition(bin) {
+    const lats = bins.map((item) => item.latitude);
+    const lons = bins.map((item) => item.longitude);
+    const minLat = Math.min(...lats);
+    const maxLat = Math.max(...lats);
+    const minLon = Math.min(...lons);
+    const maxLon = Math.max(...lons);
+    const x = maxLon === minLon ? 50 : 15 + ((bin.longitude - minLon) / (maxLon - minLon)) * 70;
+    const y = maxLat === minLat ? 50 : 15 + (1 - (bin.latitude - minLat) / (maxLat - minLat)) * 60;
+    return { left: x + '%', top: y + '%' };
+  }
 
   function handleBack() {
     navigation.navigate('Home');
@@ -180,7 +185,7 @@ export default function FindBins({navigation}) {
                 accessibilityRole="button"
                 accessibilityLabel={bin.name}
                 onPress={() => handleBinPress(bin)}
-                style={[styles.pin, { left: bin.x, top: bin.y }]}
+                style={[styles.pin, pinPosition(bin)]}
               >
                 <Text accessible={false} style={styles.pinIcon}>🗑️</Text>
               </Pressable>
@@ -218,7 +223,9 @@ export default function FindBins({navigation}) {
               </Pressable>
             </View>
 
-            {visibleBins.length === 0 && (
+            {loading && <Text style={styles.description}>Loading bins…</Text>}
+            {!loading && error !== '' && <Text style={styles.description}>{error}</Text>}
+            {!loading && error === '' && visibleBins.length === 0 && (
               <Text style={styles.description}>No bins found for this waste type.</Text>
             )}
 
@@ -235,7 +242,7 @@ export default function FindBins({navigation}) {
 
                 <View style={styles.binInfo}>
                   <Text style={styles.binName}>{bin.name}</Text>
-                  <Text style={styles.distance}>📍 {bin.distance} m away</Text>
+                  <Text style={styles.distance}>📍 {bin.address || 'Smart bin'}</Text>
                   <View style={styles.dotRow}>
                     {bin.types.map((type) => (
                       <View

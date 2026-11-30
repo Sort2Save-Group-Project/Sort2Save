@@ -4,28 +4,19 @@ import { useState } from 'react';
 import {
   Alert,
   ImageBackground,
-  Pressable,
+  Pressable,
   Text,
   TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import useLoad from '../hooks/useLoad';
+import { fetchBins } from '../services/binService';
 import { scanItemFindBinsStyles as styles } from '../constants/CommonStyles';
 
 
-// PLACEHOLDER DATA
-// This is fake data so the design works without a backend.
-// API TODO 1: get the nearest smart bin that accepts this waste type (for example recycling).
-// Call: ask the phone for its location (needs expo-location, not installed yet), then call a
-// Supabase RPC that returns the closest matching bin. Fields needed: id, name, distance (metres),
-// types it accepts, latitude and longitude.
-// Put the calls in src/services/ (for example binService.js).
-const nearestBin = {
-  id: 'bin-1',
-  name: 'Eldon Square, Newcastle',
-  distance: 128,
-  icon: '♻️',
-};
+// The bins come from Supabase (src/services/binService.js). Until the phone's location is used
+// (expo-location, not installed yet) the first bin in the list is shown as the nearest one.
 
 
 
@@ -35,6 +26,10 @@ const nearestBin = {
 
 export default function ScanItemFindBins({navigation}) {
   const [search, setSearch] = useState('');
+  const { data: bins } = useLoad(fetchBins, []);
+  const nearestBin = bins.length > 0
+    ? { ...bins[0], icon: '♻️' }
+    : { id: 'none', name: 'Finding a smart bin…', address: '', icon: '♻️' };
 
   function handleBack() {
     navigation.goBack();
@@ -134,7 +129,7 @@ export default function ScanItemFindBins({navigation}) {
 
           <View style={styles.binInfo}>
             <Text style={styles.binName}>{nearestBin.name}</Text>
-            <Text style={styles.distance}>{nearestBin.distance} m away</Text>
+            <Text style={styles.distance}>{nearestBin.address || 'Smart bin'}</Text>
             <View style={styles.typeDot}>
               <Text accessible={false} style={styles.typeIcon}>{nearestBin.icon}</Text>
             </View>
