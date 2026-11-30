@@ -5,6 +5,7 @@ import RewardScreen from '../screens/RewardScreen';
 import InfoRewardScreen from '../screens/InfoRewardScreen';
 import HowItWorksScreen from '../screens/HowItWorksScreen';
 
+
 const Stack = createNativeStackNavigator();
 
 export default function RewardsStack() {
