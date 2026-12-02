@@ -36,11 +36,19 @@ const options = [
 // My card screen function to return JSX describing the interface
 
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// My Card. It shows the person's virtual Sort2Save card with their name, member id and
+// EcoPoints. It is meant to be used at smart bins with a QR code or by tapping NFC. The
+// QR, NFC and wallet buttons are not connected yet.
+// ---------------------------------------------------------------------------
 export default function MyCardScreen({navigation}) {
   const { data: name } = useLoad(fetchDisplayName, '');
   const { data: memberId } = useLoad(fetchMemberId, '');
   const { data: totalPoints } = useLoad(fetchBalance, 0);
 
+  // Runs when the back arrow is tapped. Goes back, or to Home if there is nothing to go
+  // back to.
   function handleBack() {
     // If this screen was opened from Home it is the first screen of the Scan tab,
     // so there is nothing to go back to. In that case go to Home.
@@ -51,6 +59,8 @@ export default function MyCardScreen({navigation}) {
     }
   }
 
+  // Runs when 'Show QR Code' or 'Tap with NFC' is tapped. Neither is built yet. The QR
+  // code should come from the server as a short-lived code.
   function handleAction(id) {
     if (id === 'qr') {
       // API TODO 2: ask the server for a short-lived QR code for this user and draw it
@@ -64,18 +74,22 @@ export default function MyCardScreen({navigation}) {
     }
   }
 
+  // Runs when a card option row is tapped. Those screens are not built yet.
   function handleOption(option) {
     // navigation TODO: open each screen (card activity, security and privacy, card settings).
     // API TODO 4: "refresh your card" and "deactivate" must be done by the server.
     Alert.alert(option.title, 'connect the ' + option.title + ' screen next');
   }
 
+  // Runs when 'Add to Apple Wallet' or 'Add to Google Wallet' is tapped. Not connected
+  // yet.
   function handleWallet(name) {
     // API TODO 5: Apple Wallet and Google Wallet need a signed pass issued by the server
     // and a native build. They do not work in Expo Go.
     Alert.alert(name, 'connect ' + name + ' next');
   }
 
+  // Runs when 'Continue' is tapped. Goes back to Home.
   function handleContinue() {
     navigation.navigate('Home');
   }

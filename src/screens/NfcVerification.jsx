@@ -31,12 +31,21 @@ const benefits = [
 // NFC verification screen function to return JSX describing the interface
 
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// The step before disposing. The person is asked to tap their phone or card on the
+// smart bin's reader to show they are at the bin. A step tracker shows progress. Real
+// NFC reading is not built yet and needs a development build.
+// ---------------------------------------------------------------------------
 export default function NfcVerification({navigation}) {
 
+  // Runs when the back arrow is tapped. Returns to the previous screen.
   function handleBack() {
     navigation.goBack();
   }
 
+  // Runs when 'Tap to Verify' is tapped. For now it only opens the next screen so the
+  // flow can be tested. Real verification must be decided by the server.
   function handleTapToVerify() {
     // API TODO 1: read the NFC tag or card. This needs a package such as react-native-nfc-manager
     // and a development build. NFC does NOT work in Expo Go, so the real reader needs a build.

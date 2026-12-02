@@ -3,7 +3,8 @@
 import {
   ImageBackground,
   Pressable,
-  ScrollView,
+  ScrollView,
+
   Text,
   View,
 } from 'react-native';
@@ -11,15 +12,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { errorScreenStyles as styles } from '../constants/CommonStyles';
 
 
-// PLACEHOLDER DATA
-// This is fake data so the design works without a backend.
-// API TODO 1: replace with the result of the disposal check, passed in from the previous screen,
-// for example navigation.navigate('ScanError', { result }).
-// Fields needed: the detected item, the correct bin (name and what it accepts), the bin the item
-// was put in, and the explanation.
-// The SERVER decides the bin was wrong. This screen only shows the result.
-// No points are awarded for a wrong bin, so the points here are always 0.
-// Put the calls in src/services/ (for example scanService.js).
+// DEMO DATA
+// The details on this screen (the item, the bins and the explanation) are typed in for now,
+// so the design can be tested without the backend.
+// Later, the server will check which bin the item went into and send back the real result.
+// A wrong bin never earns points, so the points shown here are always 0.
+
 const result = {
   item: 'Plastic Bottle',
   correctCategory: 'Recycling',
@@ -42,17 +40,28 @@ const tips = [
 // Error screen function to return JSX describing the interface
 
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// The 'Wrong Bin' screen. It explains that the item went in the wrong bin, shows the
+// correct bin, says why and gives tips for next time. No points are awarded. The
+// content is placeholder text until the server returns the real result.
+// ---------------------------------------------------------------------------
 export default function ErrorScreen({navigation}) {
 
+  // Runs when the back arrow is tapped. Goes back to the start of the scan flow, the
+  // camera.
   function handleBack() {
     navigation.popToTop();
   }
 
+  // Runs when 'View My Rewards' is tapped. Opens the Rewards tab.
   function handleViewRewards() {
     // navigation TODO: opens the Rewards tab (your teammate is building that screen)
     navigation.navigate('Rewards');
   }
 
+  // Runs when 'Scan Another Item' is tapped. Goes back to the camera so the person can
+  // scan another item.
   function handleScanAnother() {
     // goes back to the camera at the start of the scan flow
     navigation.popToTop();

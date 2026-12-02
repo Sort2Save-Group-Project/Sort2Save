@@ -32,6 +32,12 @@ import { scanWasteScreenStyles as styles } from '../constants/CommonStyles';
 // Scan waste screen function to return JSX describing the interface
 
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// The camera screen, the first step of scanning. It asks for camera permission, shows
+// the live camera with a frame to line the item up in, and lets the person take a photo
+// or flip the camera. After a photo is taken it opens the Scan Detail screen.
+// ---------------------------------------------------------------------------
 export default function ScanWaste({navigation}) {
   const cameraRef = useRef(null);
   const isFocused = useIsFocused();
@@ -40,20 +46,26 @@ export default function ScanWaste({navigation}) {
   const [cameraReady, setCameraReady] = useState(false);
   const [capturing, setCapturing] = useState(false);
 
+  // Runs when the back arrow is tapped. Goes back to Home.
   function handleBack() {
     navigation.navigate('Home');
   }
 
+  // Runs when the gallery button is tapped. Picking a photo from the gallery is not
+  // connected yet.
   function handleGallery() {
     // API TODO: let the user pick a photo from the gallery.
     // Needs the expo-image-picker package (npx expo install expo-image-picker), not installed yet.
     Alert.alert('Gallery', 'connect the photo gallery next');
   }
 
+  // Switches between the back camera and the front camera.
   function handleFlip() {
     setFacing((current) => (current === 'back' ? 'front' : 'back'));
   }
 
+  // Runs when the green shutter button is tapped. Takes the photo, ignores extra taps so
+  // one scan cannot be counted twice, then opens the Scan Detail screen with the photo.
   async function handleCapture() {
     // Stop double taps so one scan cannot be counted twice
     if (!cameraRef.current || !cameraReady || capturing) {

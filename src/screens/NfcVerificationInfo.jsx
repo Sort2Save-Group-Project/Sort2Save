@@ -25,16 +25,26 @@ const steps = [
 // NFC verification info screen function to return JSX describing the interface
 
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// Shown after verification. It explains that the person is verified and should now
+// choose the waste item on the smart bin's own screen. The step tracker is one step
+// further along.
+// ---------------------------------------------------------------------------
 export default function NfcVerificationInfo({navigation}) {
 
+  // Runs when the back arrow is tapped. Returns to the previous screen.
   function handleBack() {
     navigation.goBack();
   }
 
+  // Runs when the X is tapped. Closes this screen and goes back.
   function handleClose() {
     navigation.goBack();
   }
 
+  // Runs when 'Continue' is tapped. For now it opens the Success screen. In the finished
+  // app the server's result would decide between Success and Wrong Bin.
   function handleContinue() {
     // API TODO: the server should confirm the verification before this step.
     // The next step is the disposal check (scanning the bin's QR code). Points are awarded

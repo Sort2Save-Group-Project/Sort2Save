@@ -39,6 +39,12 @@ function GoogleMark() {
   );
 }
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// The sign-in screen for people who already have an account. They enter their email and
+// password and tap Log In. The form is checked first, and a successful sign in takes
+// them to the Home screen.
+// ---------------------------------------------------------------------------
 export default function LoginScreen({ navigation }) {
   const insets = useSafeAreaInsets();
   const passwordInput = useRef(null);
@@ -49,6 +55,8 @@ export default function LoginScreen({ navigation }) {
   const [showPassword, setShowPassword] = useState(false);
   const [focusedField, setFocusedField] = useState(null);
 
+  // Runs when 'Log In' is tapped (or when the keyboard's go key is pressed). Checks the
+  // email and password boxes, then signs the person in.
   async function handleLogIn() {
     if (submitting.current) return;
     if (!email.trim() || !password) {
@@ -74,6 +82,7 @@ export default function LoginScreen({ navigation }) {
     } finally { submitting.current = false; setBusy(false); }
   }
 
+  // Runs when 'Forgot Password?' is tapped. Password reset is not connected yet.
   function handleForgotPassword() {
     if (process.env.EXPO_PUBLIC_PASSWORD_RESET_ENABLED !== 'true') {
       Alert.alert('Password reset unavailable', 'Password reset is not enabled for this prototype yet.');
@@ -82,6 +91,7 @@ export default function LoginScreen({ navigation }) {
     navigation.navigate('ResetPassword', { email: email.trim() });
   }
 
+  // Runs when 'Continue with Google' is tapped. Google sign in is not connected yet.
   function handleGoogle() {
     // visual placeholder
   }

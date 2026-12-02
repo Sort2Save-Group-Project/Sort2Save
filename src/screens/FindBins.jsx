@@ -36,6 +36,13 @@ const filters = [
 // Find bins screen function to return JSX describing the interface
 
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// The Map tab. People can search for a place, filter the bins by waste type (Food
+// Waste, Recycling, Paper/Card or General) and see the bins on a map picture and in a
+// list. The bins come from Supabase. The map is still a picture, so the pins are placed
+// from each bin's coordinates.
+// ---------------------------------------------------------------------------
 export default function FindBins({navigation}) {
   const [search, setSearch] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('all');
@@ -48,6 +55,8 @@ export default function FindBins({navigation}) {
 
   // The map is still a picture, so each pin is placed by its latitude and longitude
   // relative to the other bins. A real map package replaces this later.
+  // Works out where to draw a bin's pin on the map picture, using the bin's latitude and
+  // longitude compared with the other bins. A real map package would replace this.
   function pinPosition(bin) {
     const lats = bins.map((item) => item.latitude);
     const lons = bins.map((item) => item.longitude);
@@ -60,32 +69,39 @@ export default function FindBins({navigation}) {
     return { left: x + '%', top: y + '%' };
   }
 
+  // Runs when the back arrow is tapped. Goes back to Home.
   function handleBack() {
     navigation.navigate('Home');
   }
 
+  // Runs when the search box is submitted. Searching by place is not connected yet.
   function handleSearch() {
     // API TODO 2: turn the typed text (place, station or address) into a location,
     // then reload the bins near it. For now this only shows an alert.
     Alert.alert('Search', 'connect search for "' + search + '" next');
   }
 
+  // Runs when 'My Location' is tapped. Using the phone's location is not connected yet.
   function handleMyLocation() {
     // API TODO 3: ask for location permission (expo-location), centre the map on the user
     // and reload the nearby bins.
     Alert.alert('My Location', 'connect the phone location next');
   }
 
+  // Runs when the + or - map button is tapped. Zooming only works once a real map is
+  // added.
   function handleZoom(direction) {
     // API TODO 4: zoom the real map in or out once a map package is added
     Alert.alert('Map', 'connect map zoom ' + direction + ' next');
   }
 
+  // Runs when a bin pin or a bin card is tapped. A bin details screen is not built yet.
   function handleBinPress(bin) {
     // navigation TODO: open a bin details screen, for example navigation.navigate('BinDetails', { id: bin.id })
     Alert.alert(bin.name, 'connect the bin details screen next');
   }
 
+  // Runs when 'View all' is tapped. A full list of bins is not built yet.
   function handleViewAll() {
     // API TODO 1: show the full list of nearby bins
     Alert.alert('Nearby Smart Bins', 'connect the full bin list next');

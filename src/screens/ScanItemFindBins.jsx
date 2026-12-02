@@ -24,6 +24,12 @@ import { scanItemFindBinsStyles as styles } from '../constants/CommonStyles';
 // Scan item find bins screen function to return JSX describing the interface
 
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// Find a Smart Bin. Shows the nearest bin for the scanned item, with a search box, a
+// map picture and a 'Get Directions' button. For now the first bin in the list is shown
+// as the nearest one.
+// ---------------------------------------------------------------------------
 export default function ScanItemFindBins({navigation}) {
   const [search, setSearch] = useState('');
   const { data: bins } = useLoad(fetchBins, []);
@@ -31,25 +37,33 @@ export default function ScanItemFindBins({navigation}) {
     ? { ...bins[0], icon: '♻️' }
     : { id: 'none', name: 'Finding a smart bin…', address: '', icon: '♻️' };
 
+  // Runs when the back arrow is tapped. Returns to the previous screen.
   function handleBack() {
     navigation.goBack();
   }
 
+  // Runs when the search box is submitted. Searching by place is not connected yet.
   function handleSearch() {
     // API TODO 2: turn the typed place into a location and reload the nearest bin
     Alert.alert('Search', 'connect search for "' + search + '" next');
   }
 
+  // Runs when the location button is tapped. Using the phone's location is not connected
+  // yet.
   function handleMyLocation() {
     // API TODO 3: ask for location permission (expo-location) and centre the map on the user
     Alert.alert('My Location', 'connect the phone location next');
   }
 
+  // Runs when the bin card is tapped. A bin details screen is not built yet.
   function handleBinDetails() {
     // navigation TODO: open a bin details screen
     Alert.alert(nearestBin.name, 'connect the bin details screen next');
   }
 
+  // Runs when 'Get Directions' is tapped. For now it moves straight on to the NFC
+  // verification screen. Later it should open directions, and the NFC step should happen
+  // once the person is at the bin.
   function handleGetDirections() {
     // API TODO 4: open directions to the bin (latitude and longitude) in the phone's maps app.
     // In the finished app the NFC screen should open when the user is at the bin.

@@ -40,6 +40,12 @@ const loadActivities = () => fetchActivities(50);
 // My activity screen function to return JSX describing the interface
 
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// The My Activity screen. It shows the person's total EcoPoints, filter buttons by
+// waste type, 'Your Impact' numbers for a chosen period and the list of their
+// disposals. The data comes from Supabase.
+// ---------------------------------------------------------------------------
 export default function MyActivity({navigation}) {
   const [selectedType, setSelectedType] = useState('all');
   const [periodIndex, setPeriodIndex] = useState(0);
@@ -63,6 +69,8 @@ export default function MyActivity({navigation}) {
     (item) => selectedType === 'all' || item.type === selectedType
   );
 
+  // Runs when the back arrow is tapped. Goes back, or to Home if there is nothing to go
+  // back to.
   function handleBack() {
     // If this screen was opened from Home it is the first screen of the Profile tab,
     // so there is nothing to go back to. In that case go to Home.
@@ -73,21 +81,26 @@ export default function MyActivity({navigation}) {
     }
   }
 
+  // Runs when the points pill is tapped. A points history screen is not built yet.
   function handleTotalPoints() {
     // API TODO: open the points history screen
     Alert.alert('EcoPoints', 'connect the points history screen next');
   }
 
+  // Runs when the 'This Month' button is tapped. Switches between This Month, This Week
+  // and All Time, and the impact numbers reload.
   function handlePeriod() {
     // the impact numbers reload by themselves when the period changes
     setPeriodIndex((current) => (current + 1) % periods.length);
   }
 
+  // Runs when 'View all' is tapped. A full activity history is not built yet.
   function handleViewAll() {
     // API TODO 2: show the full activity history (with paging for long lists)
     Alert.alert('Recent Activity', 'connect the full activity history next');
   }
 
+  // Runs when a disposal row is tapped. A disposal details screen is not built yet.
   function handleActivity(item) {
     // navigation TODO: open a details screen for this disposal
     Alert.alert('Disposal', 'connect the disposal details screen next');

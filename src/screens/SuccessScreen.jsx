@@ -34,17 +34,27 @@ const details = [
 // Success screen function to return JSX describing the interface
 
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// The 'Disposal Successful' screen. It shows the points earned and the details of the
+// disposal (item, category, bin and time). The numbers are placeholders until the scan
+// result comes from the server.
+// ---------------------------------------------------------------------------
 export default function SuccessScreen({navigation}) {
 
+  // Runs when the back arrow is tapped. Goes back to the start of the scan flow, the
+  // camera.
   function handleBack() {
     navigation.popToTop();
   }
 
+  // Runs when 'View My Rewards' is tapped. Opens the Rewards tab.
   function handleViewRewards() {
     // navigation TODO: opens the Rewards tab (your teammate is building that screen)
     navigation.navigate('Rewards');
   }
 
+  // Runs when 'Continue' is tapped. Goes back to Home.
   function handleContinue() {
     navigation.navigate('Home');
   }

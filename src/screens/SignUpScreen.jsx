@@ -18,6 +18,12 @@ import { signUpScreenStyles as styles } from '../constants/CommonStyles';
 
 // Sign up screen function to return JSX describing the interface
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// The create-account form. The person enters their name, email and a password, confirms
+// the password and agrees to the terms. The form is checked before anything is sent,
+// and once it passes the person is taken into the app.
+// ---------------------------------------------------------------------------
 export default function SignUpScreen({ navigation }) {
   const submitting = useRef(false);
   const [busy, setBusy] = useState(false);
@@ -29,10 +35,15 @@ export default function SignUpScreen({ navigation }) {
   const [showConfirm, setShowConfirm] = useState(false);
   const [agreed, setAgreed] = useState(false);
 
+  // Runs when the back arrow is tapped. Returns to the previous screen.
   function handleBack() {
     navigation.goBack();
   }
 
+  // Runs when 'Create Account' is tapped. Checks that every field is filled in, the email
+  // looks valid, the password has at least 6 characters, both passwords match and the
+  // terms box is ticked. If something is wrong a message says what to fix. If everything
+  // is fine the account is created.
   async function handleCreateAccount() {
     if (submitting.current) return;
     const name = fullName.trim();
@@ -78,18 +89,25 @@ export default function SignUpScreen({ navigation }) {
 
   }
 
+  // Runs when 'Continue with Google' is tapped. Google sign in is not connected yet.
   function handleGoogle() {
     Alert.alert('Google', 'connect Google sign in next');
   }
 
+  // Runs when 'Log In' is tapped. Opens the Login screen for people who already have an
+  // account.
   function handleLogIn() {
     navigation.navigate('Login');
   }
 
+  // Runs when 'Terms and Conditions' is tapped. This is a placeholder: the real page
+  // still needs to be added.
   function handleTerms() {
     Alert.alert('Terms and Conditions', 'add the terms page or link here');
   }
 
+  // Runs when 'Privacy Policy' is tapped. This is a placeholder: the real page still
+  // needs to be added.
   function handlePrivacy() {
     Alert.alert('Privacy Policy', 'add the privacy policy page or link here');
   }

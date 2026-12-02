@@ -24,12 +24,20 @@ const features = [
 // Welcome screen function to return JSX describing the interface
 
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// This is the first screen people see. It introduces the app with a short tagline, four
+// feature icons and two buttons: 'Get started' to create an account and 'Sign in' for
+// people who already have one.
+// ---------------------------------------------------------------------------
 export default function WelcomeScreen({navigation}) {
 
+  // Runs when the person taps 'Get started'. Opens the Sign Up screen.
   function handleGetStarted() {
     navigation.navigate('SignUp');
   }
 
+  // Runs when the person taps 'Sign in'. Opens the Login screen.
   function handleSignIn() {
     navigation.navigate('Login');
   }

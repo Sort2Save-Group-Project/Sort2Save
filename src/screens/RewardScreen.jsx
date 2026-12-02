@@ -50,6 +50,12 @@ const sections = [
 // Reward screen function to return JSX describing the interface
 // The rewards come from the Supabase "rewards" table and the points from "ecopoints_balances".
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// The Rewards tab. It shows the person's total EcoPoints, category buttons, a banner,
+// and the rewards from Supabase grouped into Popular, Bill Offsets and Student rewards.
+// Tapping a reward opens its details.
+// ---------------------------------------------------------------------------
 export default function RewardScreen({ navigation }) {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [rewards, setRewards] = useState([]);
@@ -94,20 +100,24 @@ export default function RewardScreen({ navigation }) {
     }, []),
   );
 
+  // Runs when the points pill is tapped. A points history screen is not built yet.
   function handleTotalPoints() {
     // API TODO: open the points history screen (reads ecopoints_transactions)
     Alert.alert("EcoPoints", "connect the points history screen next");
   }
 
+  // Runs when 'How it works' on the banner is tapped. Opens the How it works page.
   function handleHowItWorks() {
     navigation.navigate("HowItWorks");
   }
 
+  // Runs when 'View all' is tapped. A full rewards list is not built yet.
   function handleViewAll() {
     // navigation TODO: show the full list of rewards
     Alert.alert("Popular Rewards", "connect the full rewards list next");
   }
 
+  // Runs when a reward card is tapped. Opens the Reward Details screen for that reward.
   function handleReward(reward) {
     // Opens the Reward Details screen (InfoRewardScreen) for the chosen reward
     navigation.navigate("InfoReward", { reward, balance: totalPoints });

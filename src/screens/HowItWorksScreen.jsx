@@ -32,6 +32,12 @@ const steps = [
   },
 ];
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// A simple page that explains how Sort2Save works in five steps: scan your item, find a
+// smart bin, verify with NFC, dispose correctly and earn rewards. It has no data and no
+// buttons apart from the back arrow.
+// ---------------------------------------------------------------------------
 export default function HowItWorksScreen({ navigation }) {
   const { bottom } = useSafeAreaInsets();
 

@@ -74,6 +74,12 @@ const menuItems = [
 // Profile screen function to return JSX describing the interface
 // Identity comes from Supabase; points, stats and rewards remain demo data.
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// The Profile tab. It shows the person's name, EcoPoints, impact numbers and level, a
+// menu (My Activity, Settings and so on), a log out button and a preview of rewards.
+// The name and points come from Supabase.
+// ---------------------------------------------------------------------------
 export default function ProfileScreen({ navigation }) {
   const { user } = useAuth();
   const { data: savedName } = useLoad(fetchDisplayName, '');
@@ -90,6 +96,8 @@ export default function ProfileScreen({ navigation }) {
   ];
   const [signingOut, setSigningOut] = useState(false);
   const signOutLock = useRef(false);
+  // Runs when 'Log out' is tapped. Signs the person out. A lock stops a second tap from
+  // starting a second sign out.
   async function handleSignOut() {
     if (signOutLock.current) return;
     signOutLock.current = true;
@@ -111,19 +119,25 @@ export default function ProfileScreen({ navigation }) {
     .filter((reward) => reward.section === "popular")
     .slice(0, 4);
 
+  // Runs when 'How it works' is tapped. Opens the How it works page.
   function handleHowItWorks() {
     navigation.navigate("HowItWorksScreen");
   }
 
+  // Runs when a menu row is tapped. My Activity opens its screen. The other rows are not
+  // built yet.
   function handleMenuItem(item) {
     // navigation TODO: open each screen (MyActivity, impact, challenges, settings, help).
     Alert.alert(item.title, "connect the " + item.title + " screen next");
   }
 
+  // Runs when 'View all' in Rewards Preview is tapped. Opens the Rewards tab.
   function handleViewAllRewards() {
     navigation.navigate("Rewards");
   }
 
+  // Runs when a reward in the preview is tapped. Opens the Reward Details screen for that
+  // reward.
   function handleReward(reward) {
     // Opens the Reward Details screen inside the Rewards tab
     navigation.navigate("Rewards", {

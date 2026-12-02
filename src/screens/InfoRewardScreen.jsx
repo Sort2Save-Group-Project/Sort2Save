@@ -13,21 +13,32 @@ import { infoRewardScreenStyles as styles } from '../constants/CommonStyles';
 // The reward is passed in from the Rewards screen: navigation.navigate('InfoReward', { reward })
 
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// Reward Details. It shows one reward's picture, name, the points it costs, its type
+// and how to redeem it. 'Continue' starts the redeem step. The real redeeming must be
+// done by the server.
+// ---------------------------------------------------------------------------
 export default function InfoRewardScreen({navigation, route}) {
   // The reward is passed in from the Rewards screen. The balance is loaded fresh from Supabase.
   const reward = route.params ? route.params.reward : null;
   const { data: totalPoints } = useLoad(fetchBalance, 0);
 
+  // Runs when the back arrow is tapped. Returns to the list of rewards.
   function handleBack() {
     navigation.goBack();
   }
 
+  // Runs when 'View My Rewards' is tapped. Goes back to the list of rewards.
   function handleViewMyRewards() {
     // navigation TODO: open a "My Rewards" screen with the vouchers the user already redeemed.
     // For now this goes back to the list of rewards.
     navigation.popToTop();
   }
 
+  // Runs when 'Continue' is tapped. First checks the person has enough EcoPoints and says
+  // so if not, then asks them to confirm. The actual redeeming is not connected yet,
+  // because the server has to do it.
   function handleContinue() {
     // This check only helps the user. The server must check the balance again.
     if (totalPoints < reward.points) {

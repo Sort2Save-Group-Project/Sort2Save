@@ -51,6 +51,13 @@ const quickActions = [
 // Home screen function to return JSX describing the interface
 
 
+// ---------------------------------------------------------------------------
+// WHAT THIS SCREEN DOES
+// The main dashboard after signing in. It shows a greeting, the person's EcoPoints and
+// level progress, four quick buttons (My activity, Find Nearby Smart Bins, Redeem
+// Rewards and My Card), the nearest smart bin, a rewards banner and the latest
+// activity. The name, points, bins and activity come from Supabase.
+// ---------------------------------------------------------------------------
 export default function HomeScreen({navigation}) {
   const { data: balance } = useLoad(fetchBalance, 0);
   const { data: activities } = useLoad(loadRecent, []);
@@ -60,15 +67,21 @@ export default function HomeScreen({navigation}) {
   const { user } = useAuth();
   const displayName = user?.user_metadata?.full_name || user?.email || 'there';
 
+  // Runs when the bell is tapped. Notifications are not built yet, so a placeholder
+  // message appears.
   function handleNotifications() {
     // API TODO 3: open notifications and mark them as read
     Alert.alert('Notifications', 'connect notifications next');
   }
 
+  // Runs when the round profile button is tapped. Opens the Profile tab.
   function handleProfile() {
     navigation.navigate('Profile');
   }
     // navigation TODO: navigation.navigate('Scan', { screen: 'MyCard' }) once that screen exists
+    // Runs when one of the four round shortcut buttons is tapped. Sends the person to My
+    // Card, the Map tab, the Rewards tab or My Activity, depending on which one was
+    // pressed.
     function handleQuickAction(id) {
       if (id === "card") {
         navigation.navigate("Scan", { screen: "MyCard" });
@@ -80,21 +93,27 @@ export default function HomeScreen({navigation}) {
         navigation.navigate("Profile", { screen: "MyActivity" });
       }
     }
+  // Runs when 'View all' on Nearby Smart Bins is tapped. Opens the Map tab.
   function handleViewAllBins() {
     // API TODO 4: show the full list of nearby bins
     Alert.alert('Nearby Smart Bins', 'connect the map screen next');
   }
 
+  // Runs when 'Get Directions' is tapped. Directions are not connected yet, so a
+  // placeholder message appears.
   function handleGetDirections() {
     // API TODO 4: open directions using the bin's latitude and longitude
     Alert.alert('Get Directions', 'connect directions next');
   }
 
+  // Runs when 'Explore Rewards' on the banner is tapped. Opens the Rewards tab.
   function handleExploreRewards() {
     // navigation TODO: navigation.navigate('Rewards')
     Alert.alert('Rewards', 'connect the rewards screen next');
   }
 
+  // Runs when 'View all' on Recent Activity is tapped. It is meant to open the full
+  // activity history (My Activity).
   function handleViewAllActivity() {
     // API TODO 5: show the full activity history
     Alert.alert('Recent Activity', 'connect the activity screen next');
