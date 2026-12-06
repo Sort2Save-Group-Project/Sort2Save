@@ -21,15 +21,9 @@ import { homeScreenStyles as styles } from '../constants/CommonStyles';
 // The name, points, bins and recent activity come from Supabase (see src/services).
 // hasUnread and the level numbers are still placeholders: there is no table for them yet.
 
-// Display name comes from the authenticated Supabase user.
-
-
 
 // API TODO 3: true if the user has unread rows in the notifications table
 const hasUnread = true;
-
-
-
 
 
 // API TODO: levels are not in the database yet, so these numbers stay as placeholders
@@ -46,9 +40,6 @@ const quickActions = [
 ];
 
 
-
-
-// Home screen function to return JSX describing the interface
 
 
 // ---------------------------------------------------------------------------
@@ -78,7 +69,7 @@ export default function HomeScreen({navigation}) {
   function handleProfile() {
     navigation.navigate('Profile');
   }
-    // navigation TODO: navigation.navigate('Scan', { screen: 'MyCard' }) once that screen exists
+  
     // Runs when one of the four round shortcut buttons is tapped. Sends the person to My
     // Card, the Map tab, the Rewards tab or My Activity, depending on which one was
     // pressed.

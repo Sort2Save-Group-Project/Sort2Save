@@ -28,12 +28,6 @@ const details = [
   { id: 'time', label: 'Date & Time', value: result.dateTime },
 ];
 
-
-
-
-// Success screen function to return JSX describing the interface
-
-
 // ---------------------------------------------------------------------------
 // WHAT THIS SCREEN DOES
 // The 'Disposal Successful' screen. It shows the points earned and the details of the
@@ -50,7 +44,7 @@ export default function SuccessScreen({navigation}) {
 
   // Runs when 'View My Rewards' is tapped. Opens the Rewards tab.
   function handleViewRewards() {
-    // navigation TODO: opens the Rewards tab (your teammate is building that screen)
+
     navigation.navigate('Rewards');
   }
 

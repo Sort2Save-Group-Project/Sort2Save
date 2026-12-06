@@ -18,12 +18,6 @@ import { scanItemFindBinsStyles as styles } from '../constants/CommonStyles';
 // The bins come from Supabase (src/services/binService.js). Until the phone's location is used
 // (expo-location, not installed yet) the first bin in the list is shown as the nearest one.
 
-
-
-
-// Scan item find bins screen function to return JSX describing the interface
-
-
 // ---------------------------------------------------------------------------
 // WHAT THIS SCREEN DOES
 // Find a Smart Bin. Shows the nearest bin for the scanned item, with a search box, a
@@ -66,7 +60,7 @@ export default function ScanItemFindBins({navigation}) {
   // once the person is at the bin.
   function handleGetDirections() {
     // API TODO 4: open directions to the bin (latitude and longitude) in the phone's maps app.
-    // In the finished app the NFC screen should open when the user is at the bin.
+   
     navigation.navigate('NfcVerification');
   }
 

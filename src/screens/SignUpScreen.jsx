@@ -8,7 +8,8 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  ScrollView,
+  ScrollView,
+
   Text,
   TextInput,
   View,
@@ -16,7 +17,6 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { signUpScreenStyles as styles } from '../constants/CommonStyles';
 
-// Sign up screen function to return JSX describing the interface
 
 // ---------------------------------------------------------------------------
 // WHAT THIS SCREEN DOES
@@ -114,7 +114,7 @@ export default function SignUpScreen({ navigation }) {
 
   return (
     <ImageBackground
-      // Swap for your sign up image if you have one, e.g. signup-background.png
+
       source={require('../../assets/images/welcome-background.png')}
       style={styles.background}
       resizeMode="cover"

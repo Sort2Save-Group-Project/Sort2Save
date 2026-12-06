@@ -139,7 +139,7 @@ export default function ProfileScreen({ navigation }) {
   // Runs when a reward in the preview is tapped. Opens the Reward Details screen for that
   // reward.
   function handleReward(reward) {
-    // Opens the Reward Details screen inside the Rewards tab
+
     navigation.navigate("Rewards", {
       screen: "InfoReward",
       params: { reward },

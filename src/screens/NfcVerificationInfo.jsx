@@ -2,7 +2,8 @@
 
 import {
   ImageBackground,
-  Pressable,
+  Pressable,
+
   Text,
   View,
 } from 'react-native';
@@ -18,11 +19,6 @@ const steps = [
   { id: 'dispose', label: 'Dispose Waste', icon: '♻️', state: 'todo' },
   { id: 'earn', label: 'Dispose & Earn', icon: '🌱', state: 'todo' },
 ];
-
-
-
-
-// NFC verification info screen function to return JSX describing the interface
 
 
 // ---------------------------------------------------------------------------
@@ -50,7 +46,7 @@ export default function NfcVerificationInfo({navigation}) {
     // The next step is the disposal check (scanning the bin's QR code). Points are awarded
     // by the server once per disposal attempt, never by the phone.
     // For now this opens the success screen. Use 'ScanError' to preview the wrong bin screen.
-    // In the finished app the server's disposal result decides which one opens.
+  
     navigation.navigate('ScanSuccess');
   }
 

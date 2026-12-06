@@ -29,7 +29,7 @@ import { scanWasteScreenStyles as styles } from '../constants/CommonStyles';
 
 
 
-// Scan waste screen function to return JSX describing the interface
+
 
 
 // ---------------------------------------------------------------------------
@@ -67,7 +67,7 @@ export default function ScanWaste({navigation}) {
   // Runs when the green shutter button is tapped. Takes the photo, ignores extra taps so
   // one scan cannot be counted twice, then opens the Scan Detail screen with the photo.
   async function handleCapture() {
-    // Stop double taps so one scan cannot be counted twice
+
     if (!cameraRef.current || !cameraReady || capturing) {
       return;
     }

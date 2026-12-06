@@ -36,10 +36,6 @@ const loadActivities = () => fetchActivities(50);
 
 
 
-
-// My activity screen function to return JSX describing the interface
-
-
 // ---------------------------------------------------------------------------
 // WHAT THIS SCREEN DOES
 // The My Activity screen. It shows the person's total EcoPoints, filter buttons by
@@ -50,7 +46,7 @@ export default function MyActivity({navigation}) {
   const [selectedType, setSelectedType] = useState('all');
   const [periodIndex, setPeriodIndex] = useState(0);
 
-  // Real data from Supabase
+
   const { data: totalPoints } = useLoad(fetchBalance, 0);
   const { data: activities, loading, error } = useLoad(loadActivities, []);
   const loadImpact = useCallback(() => fetchImpact(periods[periodIndex]), [periodIndex]);

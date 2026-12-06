@@ -82,7 +82,7 @@ export default function LoginScreen({ navigation }) {
     } finally { submitting.current = false; setBusy(false); }
   }
 
-  // Runs when 'Forgot Password?' is tapped. Password reset is not connected yet.
+
   function handleForgotPassword() {
     if (process.env.EXPO_PUBLIC_PASSWORD_RESET_ENABLED !== 'true') {
       Alert.alert('Password reset unavailable', 'Password reset is not enabled for this prototype yet.');

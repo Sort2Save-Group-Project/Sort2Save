@@ -33,9 +33,6 @@ const filters = [
 
 
 
-// Find bins screen function to return JSX describing the interface
-
-
 // ---------------------------------------------------------------------------
 // WHAT THIS SCREEN DOES
 // The Map tab. People can search for a place, filter the bins by waste type (Food
@@ -53,8 +50,7 @@ export default function FindBins({navigation}) {
     (bin) => selectedFilter === 'all' || bin.types.includes(selectedFilter)
   );
 
-  // The map is still a picture, so each pin is placed by its latitude and longitude
-  // relative to the other bins. A real map package replaces this later.
+
   // Works out where to draw a bin's pin on the map picture, using the bin's latitude and
   // longitude compared with the other bins. A real map package would replace this.
   function pinPosition(bin) {

@@ -3,7 +3,8 @@
 import {
   ImageBackground,
   Pressable,
-  ScrollView,
+  ScrollView,
+
   Text,
   View,
 } from 'react-native';
@@ -17,11 +18,6 @@ const features = [
   { id: 'rewards', icon: '🎁', label: 'Redeem Rewards' },
   { id: 'learn', icon: '♻️', label: 'Learn & Recycle' },
 ];
-
-
-
-
-// Welcome screen function to return JSX describing the interface
 
 
 // ---------------------------------------------------------------------------

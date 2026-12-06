@@ -2,7 +2,8 @@
 
 import {
   ImageBackground,
-  Pressable,
+  Pressable,
+
   Text,
   View,
 } from 'react-native';
@@ -25,12 +26,6 @@ const benefits = [
   { id: 'earn', icon: '🌿', label: 'Earn EcoPoints' },
 ];
 
-
-
-
-// NFC verification screen function to return JSX describing the interface
-
-
 // ---------------------------------------------------------------------------
 // WHAT THIS SCREEN DOES
 // The step before disposing. The person is asked to tap their phone or card on the
@@ -52,7 +47,7 @@ export default function NfcVerification({navigation}) {
     // API TODO 2: send the result to a Supabase function that confirms this user is at the
     // smart bin. Verification must be decided by the server, never by the phone.
     // Put the calls in src/services/ (for example verifyService.js).
-    // For now this just opens the next screen so the flow can be tested.
+
     navigation.navigate('NfcVerificationInfo');
   }
 

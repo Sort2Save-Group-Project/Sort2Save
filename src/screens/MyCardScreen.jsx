@@ -31,11 +31,6 @@ const options = [
 ];
 
 
-
-
-// My card screen function to return JSX describing the interface
-
-
 // ---------------------------------------------------------------------------
 // WHAT THIS SCREEN DOES
 // My Card. It shows the person's virtual Sort2Save card with their name, member id and

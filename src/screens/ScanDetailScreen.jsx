@@ -25,10 +25,6 @@ const scanResult = {
 
 
 
-
-// Scan detail screen function to return JSX describing the interface
-
-
 // ---------------------------------------------------------------------------
 // WHAT THIS SCREEN DOES
 // Shows the result of scanning an item: the photo, the item name, what it is made of,

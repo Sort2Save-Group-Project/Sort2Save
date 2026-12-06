@@ -7,12 +7,6 @@ import { fetchBalance } from '../services/pointsService';
 import { infoRewardScreenStyles as styles } from '../constants/CommonStyles';
 
 
-
-
-// Reward details screen function to return JSX describing the interface
-// The reward is passed in from the Rewards screen: navigation.navigate('InfoReward', { reward })
-
-
 // ---------------------------------------------------------------------------
 // WHAT THIS SCREEN DOES
 // Reward Details. It shows one reward's picture, name, the points it costs, its type
@@ -32,7 +26,7 @@ export default function InfoRewardScreen({navigation, route}) {
   // Runs when 'View My Rewards' is tapped. Goes back to the list of rewards.
   function handleViewMyRewards() {
     // navigation TODO: open a "My Rewards" screen with the vouchers the user already redeemed.
-    // For now this goes back to the list of rewards.
+  
     navigation.popToTop();
   }
 

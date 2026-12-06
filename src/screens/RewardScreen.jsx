@@ -47,7 +47,7 @@ const sections = [
   },
 ];
 
-// Reward screen function to return JSX describing the interface
+
 // The rewards come from the Supabase "rewards" table and the points from "ecopoints_balances".
 
 // ---------------------------------------------------------------------------
@@ -119,7 +119,7 @@ export default function RewardScreen({ navigation }) {
 
   // Runs when a reward card is tapped. Opens the Reward Details screen for that reward.
   function handleReward(reward) {
-    // Opens the Reward Details screen (InfoRewardScreen) for the chosen reward
+
     navigation.navigate("InfoReward", { reward, balance: totalPoints });
   }
 

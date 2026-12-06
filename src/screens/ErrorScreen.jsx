@@ -37,7 +37,7 @@ const tips = [
 
 
 
-// Error screen function to return JSX describing the interface
+
 
 
 // ---------------------------------------------------------------------------
@@ -56,14 +56,14 @@ export default function ErrorScreen({navigation}) {
 
   // Runs when 'View My Rewards' is tapped. Opens the Rewards tab.
   function handleViewRewards() {
-    // navigation TODO: opens the Rewards tab (your teammate is building that screen)
+   
     navigation.navigate('Rewards');
   }
 
   // Runs when 'Scan Another Item' is tapped. Goes back to the camera so the person can
   // scan another item.
   function handleScanAnother() {
-    // goes back to the camera at the start of the scan flow
+
     navigation.popToTop();
   }
 
