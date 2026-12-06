@@ -12,7 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import useLoad from '../hooks/useLoad';
 import { fetchBalance } from '../services/pointsService';
 import { fetchDisplayName, fetchMemberId } from '../services/profileService';
-import { myCardScreenStyles as styles } from '../constants/CommonStyles';
+import { myCardScreenStyles as styles, headerBoxStyle } from '../constants/CommonStyles';
 
 
 // The name, member id and EcoPoints come from Supabase (profileService.js and pointsService.js).
@@ -102,7 +102,7 @@ export default function MyCardScreen({navigation}) {
           contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.header}>
+          <View style={[styles.header, headerBoxStyle]}>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Go back"

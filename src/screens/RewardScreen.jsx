@@ -13,7 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect } from "@react-navigation/native";
 import { fetchRewards } from "../services/rewardService";
 import { fetchBalance } from "../services/pointsService";
-import { rewardScreenStyles as styles } from "../constants/CommonStyles";
+import { rewardScreenStyles as styles, headerBoxStyle } from "../constants/CommonStyles";
 
 // Category buttons (fixed list, no API needed)
 const categories = [
@@ -136,7 +136,7 @@ export default function RewardScreen({ navigation }) {
           contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.header}>
+          <View style={[styles.header, headerBoxStyle]}>
             <Text accessibilityRole="header" style={styles.headline}>
               Rewards
             </Text>
