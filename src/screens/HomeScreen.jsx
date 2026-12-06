@@ -15,7 +15,7 @@ import useLoad from '../hooks/useLoad';
 import { fetchBalance } from '../services/pointsService';
 import { fetchActivities } from '../services/activityService';
 import { fetchBins } from '../services/binService';
-import { homeScreenStyles as styles } from '../constants/CommonStyles';
+import { homeScreenStyles as styles, headerBoxStyle } from '../constants/CommonStyles';
 
 
 // The name, points, bins and recent activity come from Supabase (see src/services).
@@ -123,7 +123,7 @@ export default function HomeScreen({navigation}) {
           contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.header}>
+          <View style={[styles.header, headerBoxStyle]}>
             <Text accessibilityRole="header" style={styles.headline}>
               <Text style={styles.greenText}>Hello, </Text>
               {displayName}!

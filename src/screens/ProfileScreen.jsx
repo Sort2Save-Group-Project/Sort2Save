@@ -17,7 +17,7 @@ import { fetchBalance } from '../services/pointsService';
 import { fetchDisplayName } from '../services/profileService';
 import { fetchRewards } from '../services/rewardService';
 import { fetchImpact } from '../services/activityService';
-import { profileScreenStyles as styles } from "../constants/CommonStyles";
+import { profileScreenStyles as styles, headerBoxStyle } from "../constants/CommonStyles";
 
 // API TODO: levels are not in the database yet, so these stay as placeholders
 const level = {
@@ -159,7 +159,7 @@ export default function ProfileScreen({ navigation }) {
           contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.header}>
+          <View style={[styles.header, headerBoxStyle]}>
             <View style={styles.avatar}>
               {/* API TODO: show the user's avatar image here if they have one */}
               <Text style={styles.avatarText}>{displayName.charAt(0)}</Text>

@@ -13,7 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import useLoad from '../hooks/useLoad';
 import { fetchBins } from '../services/binService';
-import { findBinsStyles as styles } from '../constants/CommonStyles';
+import { findBinsStyles as styles, headerBoxStyle } from '../constants/CommonStyles';
 
 
 // The bins come from Supabase (see src/services/binService.js).
@@ -113,7 +113,7 @@ export default function FindBins({navigation}) {
 
       <SafeAreaView style={styles.screen}>
         <View style={styles.content}>
-          <View style={styles.header}>
+          <View style={[styles.header, headerBoxStyle]}>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Go back"

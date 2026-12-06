@@ -3692,3 +3692,14 @@ export const myActivityStyles = StyleSheet.create({
     opacity: 0.7,
   },
 });
+// ---------------------------------------------------------------------------
+// Shared "header box": a see-through white box behind the title area at the top of a
+// screen, so the text is readable over the background picture. Change it here and every
+// screen that uses it changes. Use it like:  style={[styles.header, headerBoxStyle]}
+// ---------------------------------------------------------------------------
+export const headerBoxStyle = {
+  backgroundColor: 'rgba(255, 255, 255, 0.92)',
+  borderRadius: 20,
+  paddingHorizontal: 14,
+  paddingVertical: 10,
+};

@@ -13,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import useLoad from '../hooks/useLoad';
 import { fetchBalance } from '../services/pointsService';
 import { fetchActivities, fetchImpact } from '../services/activityService';
-import { myActivityStyles as styles } from '../constants/CommonStyles';
+import { myActivityStyles as styles, headerBoxStyle } from '../constants/CommonStyles';
 
 
 // The disposals, impact numbers and points come from Supabase (see src/services/activityService.js
@@ -115,7 +115,7 @@ export default function MyActivity({navigation}) {
           contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.header}>
+          <View style={[styles.header, headerBoxStyle]}>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Go back"
