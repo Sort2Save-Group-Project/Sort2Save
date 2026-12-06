@@ -86,8 +86,7 @@ export default function HomeScreen({navigation}) {
     }
   // Runs when 'View all' on Nearby Smart Bins is tapped. Opens the Map tab.
   function handleViewAllBins() {
-    // API TODO 4: show the full list of nearby bins
-    Alert.alert('Nearby Smart Bins', 'connect the map screen next');
+    navigation.navigate("Map");
   }
 
   // Runs when 'Get Directions' is tapped. Directions are not connected yet, so a
@@ -99,16 +98,14 @@ export default function HomeScreen({navigation}) {
 
   // Runs when 'Explore Rewards' on the banner is tapped. Opens the Rewards tab.
   function handleExploreRewards() {
-    // navigation TODO: navigation.navigate('Rewards')
-    Alert.alert('Rewards', 'connect the rewards screen next');
+    navigation.navigate("Rewards");
   }
 
   // Runs when 'View all' on Recent Activity is tapped. It is meant to open the full
   // activity history (My Activity).
-  function handleViewAllActivity() {
-    // API TODO 5: show the full activity history
-    Alert.alert('Recent Activity', 'connect the activity screen next');
-  }
+   function handleViewAllActivity() {
+     navigation.navigate("Profile", { screen: "MyActivity" });
+   }
 
   return (
     <ImageBackground
