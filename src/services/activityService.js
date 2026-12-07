@@ -15,6 +15,7 @@ const looks = {
   recycling: { icon: '♻️', title: 'Recycling Disposed' },
   paper: { icon: '📄', title: 'Paper/Card Disposed' },
   general: { icon: '🗑️', title: 'General Waste Disposed' },
+  liquid: { icon: '💧', title: 'Liquid Waste Disposed' },
 };
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

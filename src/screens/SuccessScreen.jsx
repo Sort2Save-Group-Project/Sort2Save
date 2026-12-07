@@ -5,36 +5,27 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { successScreenStyles as styles } from '../constants/CommonStyles';
 
 
-// PLACEHOLDER DATA
-// This is fake data so the design works without a backend.
-// API TODO 1: replace with the result of the disposal check, passed in from the previous screen,
-// for example navigation.navigate('ScanSuccess', { result }).
-// Fields needed: pointsEarned, wasteItem, category, binLocation and the date and time.
-// The SERVER decides if the disposal was correct and awards the points, once per disposal
-// attempt. This screen only shows the result and must never add points itself.
-// Put the calls in src/services/ (for example scanService.js).
-const result = {
-  pointsEarned: 30,
-  wasteItem: 'Plastic Bottle',
-  category: 'Recycling',
-  binLocation: 'Eldon Square Bin #05',
-  dateTime: '05 Nov 2026, 10:30 AM',
-};
+export default function SuccessScreen({ navigation, route }) {
+  const result = route.params?.result;
+  if (result?.status !== 'confirmed') {
+    return (
+      <SafeAreaView style={styles.screen}>
+        <View style={styles.bottom}>
+          <Text style={styles.detailsTitle}>Disposal not verified</Text>
+          <Pressable accessibilityRole="button" onPress={() => navigation.popToTop()} style={styles.primaryButton}>
+            <Text style={styles.primaryButtonText}>Start a waste scan</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    );
+  }
 
-const details = [
-  { id: 'item', label: 'Waste Item', value: result.wasteItem },
-  { id: 'category', label: 'Category', value: result.category },
-  { id: 'location', label: 'Bin Location', value: result.binLocation },
-  { id: 'time', label: 'Date & Time', value: result.dateTime },
-];
-
-// ---------------------------------------------------------------------------
-// WHAT THIS SCREEN DOES
-// The 'Disposal Successful' screen. It shows the points earned and the details of the
-// disposal (item, category, bin and time). The numbers are placeholders until the scan
-// result comes from the server.
-// ---------------------------------------------------------------------------
-export default function SuccessScreen({navigation}) {
+  const details = [
+    { id: 'item', label: 'Waste Item', value: result.wasteItem },
+    { id: 'category', label: 'Category', value: result.category },
+    { id: 'location', label: 'Bin', value: result.binLocation },
+    { id: 'time', label: 'Date & Time', value: new Date(result.createdAt).toLocaleString('en-GB') },
+  ];
 
   // Runs when the back arrow is tapped. Goes back to the start of the scan flow, the
   // camera.
@@ -44,12 +35,13 @@ export default function SuccessScreen({navigation}) {
 
   // Runs when 'View My Rewards' is tapped. Opens the Rewards tab.
   function handleViewRewards() {
-
+    navigation.popToTop();
     navigation.navigate('Rewards');
   }
 
   // Runs when 'Continue' is tapped. Goes back to Home.
   function handleContinue() {
+    navigation.popToTop();
     navigation.navigate('Home');
   }
 
@@ -78,7 +70,7 @@ export default function SuccessScreen({navigation}) {
 
             <Text accessibilityRole="header" style={styles.headline}>Disposal Successful!</Text>
             <Text style={styles.description}>
-              You've disposed of your waste in the correct bin.
+              You scanned the matching demo bin.
             </Text>
 
             <View style={styles.earnedCard}>

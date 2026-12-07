@@ -3,6 +3,7 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import ScanWaste from "../screens/ScanWasteScreen";
 import ScanDetailScreen from "../screens/ScanDetailScreen";
+import ScanBinQrScreen from "../screens/ScanBinQrScreen";
 import ScanItemFindBins from "../screens/ScanItemFindBins";
 import NfcVerification from "../screens/NfcVerification";
 import NfcVerificationInfo from "../screens/NfcVerificationInfo";
@@ -10,9 +11,7 @@ import SuccessScreen from "../screens/SuccessScreen";
 import ErrorScreen from "../screens/ErrorScreen";
 import MyCardScreen from "../screens/MyCardScreen";
 
-// The scan flow lives inside the Scan tab, so the bottom tab bar stays visible on every step:
-// ScanWaste -> ScanDetail -> ScanItemFindBins -> NfcVerification -> NfcVerificationInfo
-// -> ScanSuccess or ScanError. My Card is opened from the Home screen.
+// The photo flow uses ScanWaste -> ScanDetail -> ScanBinQr -> ScanSuccess.
 
 const Stack = createNativeStackNavigator();
 
@@ -26,6 +25,7 @@ export default function ScanStack() {
     >
       <Stack.Screen name="ScanWaste" component={ScanWaste} />
       <Stack.Screen name="ScanDetail" component={ScanDetailScreen} />
+      <Stack.Screen name="ScanBinQr" component={ScanBinQrScreen} />
       <Stack.Screen name="ScanItemFindBins" component={ScanItemFindBins} />
       <Stack.Screen name="NfcVerification" component={NfcVerification} />
       <Stack.Screen
