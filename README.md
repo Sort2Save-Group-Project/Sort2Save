@@ -6,7 +6,7 @@ The project targets **Expo SDK 58** to match the team's Expo Go client (reported
 
 ## Current state
 
-The app has welcome, login, signup and main-tab screens. Email/password authentication is wired to Supabase, with session persistence and logout. This prototype uses signup without email confirmation. Connect the Sort2Save project and follow [the authentication setup and phone checks](docs/AUTH_SETUP.md). Points, rewards, bins and activity still use demo data; AI classification and gift-card fulfilment are not connected.
+The app uses Supabase for email/password login, saved sessions, points, bins, activity and the reward catalogue. See the [authentication setup and phone checks](docs/AUTH_SETUP.md). The photo and QR flow requires the Edge Function and Alibaba Cloud setup below. Gift-card fulfilment is still planned.
 
 ## Intended app
 
@@ -17,7 +17,7 @@ The app has welcome, login, signup and main-tab screens. Email/password authenti
 5. Earn points and view the balance.
 6. Exchange points for gift-card rewards.
 
-QR codes simulate bins for this prototype. A scan does not prove physical disposal. The council dashboard, underground hardware, NFC and fill sensors are outside this scaffold. Maps, referrals and leaderboards are not part of the initial setup. Actual gift-card fulfilment and the AI provider remain undecided.
+Printed QR codes simulate bins for this prototype. A scan does not prove physical disposal. The council dashboard, underground hardware and fill sensors are outside the prototype.
 
 ## Team setup
 
@@ -189,7 +189,7 @@ Local `main` ahead of GitHub, push rejected, "branch already exists" and other c
 | Supabase JavaScript client | Authentication, database, storage and function access |
 | AsyncStorage and React Native URL Polyfill | Supabase session persistence and URL support |
 
-Expo selects compatible native dependency versions. No provider-specific AI SDK is installed because the provider has not been chosen; the future backend can use its HTTP API. No extra QR scanner package is needed because Expo Camera handles QR codes.
+Expo selects compatible native dependency versions. Expo ImageManipulator resizes camera photos before upload. Expo Camera reads QR codes. The Edge Function calls Alibaba Cloud Model Studio over HTTPS.
 
 ## Folders
 
@@ -207,7 +207,7 @@ src/
   utils/             Small shared helpers
   constants/         Shared values such as waste categories
 supabase/
-  functions/         Future server-side AI and reward logic
+  functions/         Server-side photo classification and QR verification
   migrations/        Versioned Supabase database schema
 docs/                Project and collaboration notes
 tests/               Automated tests
@@ -220,7 +220,7 @@ Empty folders contain `.gitkeep` placeholders because Git tracks files rather th
 
 The root `.env.local` is ignored by Git. `.env.example` is the safe template teammates copy. Expo exposes `EXPO_PUBLIC_` values in the installed app, so these must never contain secrets. Use the Supabase publishable key in the app. Authentication and Row Level Security control what users can access.
 
-An AI key must live on the backend, not inside the mobile app. `supabase/functions/.env.example` provides a backend-only template, with an ignored `.env.local` beside it. When local functions are implemented, explicitly pass that file to the Supabase CLI; production uses Supabase function secrets. Authentication calls are implemented; the AI and reward backend remains planned.
+Keep the AI key in Supabase Edge Function secrets. For local development, copy `supabase/functions/.env.example` to a local ignored file and pass it to `supabase functions serve` using `--env-file`.
 
 ### Connecting the screens to Supabase
 
@@ -234,7 +234,16 @@ An AI key must live on the backend, not inside the mobile app. `supabase/functio
 
 Keep schema changes in `supabase/migrations/` so teammates can review them in Git. The SQL Editor is useful for exploring queries. Check the migration history before applying an existing migration to a shared project.
 
-The app still shows its existing placeholders until the screens are wired to these queries. The migration seeds the four waste categories only. Bin locations and reward offers can be added in Supabase's Table Editor. The phone can edit the signed-in user's profile name. Disposal, points and redemption writes require server logic. The later AI and QR flow should record the disposal and points credit in one transaction. Redemption should check the balance and record the debit in one transaction.
+The QR flow records the disposal and EcoPoints credit in one transaction. The app displays the server receipt. Bin locations and reward offers can be added in Supabase's Table Editor. Gift-card redemption still needs server logic to check the balance and record the debit.
+
+### AI and demo QR setup
+
+1. In Alibaba Cloud Model Studio **Singapore**, look for `qwen3.8-flash` under **Free quota**. Check that your account has remaining quota and enable **Free Quota Only** for this model before testing. [Alibaba Cloud free quota guide](https://www.alibabacloud.com/help/en/model-studio/new-free-quota)
+2. In Sort2Save's Edge Function secrets, set `DASHSCOPE_API_KEY` to the Singapore key and `QWEN_MODEL` to the exact model ID you confirmed. A model must support image input. The function requires an explicit choice and makes no fallback calls. Optional `QWEN_BASE_URL` selects your Singapore workspace endpoint. [Supabase function secrets](https://supabase.com/docs/guides/functions/secrets)
+3. Apply the `ai_qr_disposal` migration to Sort2Save through the migration workflow, then deploy `sort-waste` with user JWT verification enabled. The migration creates four demo bins and their QR mappings. [Supabase migration workflow](https://supabase.com/docs/guides/local-development/cli-workflows#pushing-to-a-remote-project)
+4. Open [the four QR cards](docs/demo-bin-cards.html) in a browser on a second device or print the page. In the app, log in, photograph one item and scan the recommended card. A correct match earns **10 EcoPoints**, once per successful attempt. A wrong card leaves the attempt open for a retry. The prototype accepts 12 analysis requests per account per hour, and unconfirmed scans expire after 15 minutes.
+
+Try a wrong card followed by the right one, check the balance and My Activity, then try an unclear or unsupported photo. The photo is sent through Supabase to Alibaba for classification. Sort2Save stores the classification and verified disposal, while the photo remains out of Supabase Storage.
 
 ## Scaffold verification
 

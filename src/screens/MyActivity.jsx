@@ -26,6 +26,7 @@ const types = [
   { id: 'recycling', label: 'Recycling', color: '#3B82F6', icon: '♻️', iconBackground: '#D6E6FA', title: 'Recycling Disposed' },
   { id: 'paper', label: 'Paper/Card', color: '#E0A33A', icon: '📄', iconBackground: '#F3E2C0', title: 'Paper/Card Disposed' },
   { id: 'general', label: 'General', color: '#4B5563', icon: '🗑️', iconBackground: '#D5D9DE', title: 'General Waste Disposed' },
+  { id: 'liquid', label: 'Liquid Waste', color: '#087E8B', icon: '💧', iconBackground: '#D7F1F3', title: 'Liquid Waste Disposed' },
 ];
 
 // The options of the "This Month" button. Tapping it moves to the next one.

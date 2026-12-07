@@ -25,6 +25,7 @@ const filters = [
   { id: 'recycling', label: 'Recycling', color: '#3B82F6' },
   { id: 'paper', label: 'Paper/Card', color: '#E0A33A' },
   { id: 'general', label: 'General', color: '#4B5563' },
+  { id: 'liquid', label: 'Liquid Waste', color: '#087E8B' },
 ];
 
 // Distance from the user is not shown yet: it needs the phone's location (expo-location)

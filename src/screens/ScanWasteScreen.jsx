@@ -1,7 +1,8 @@
 // IMPORTS
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   Alert,
   Linking,
   Pressable,
@@ -13,18 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useIsFocused } from '@react-navigation/native';
 import { scanWasteScreenStyles as styles } from '../constants/CommonStyles';
-
-/*
- * API TODO LIST FOR THE BACKEND DEVELOPER (see handleCapture below)
- * 1. Upload the photo to a private Supabase Storage bucket (one folder per user).
- * 2. Call a Supabase Edge Function that sends the photo to the image AI service.
- *    The AI key stays on the server, never in this app. It should return the item name,
- *    the waste category, the recommended bin and a confidence value.
- * 3. Create one "disposal attempt" row so points can only be awarded once per attempt.
- *    Points are awarded by the server, never by the phone.
- * 4. Open the scan detail screen with the result.
- * Put the calls in src/services/ (for example scanService.js).
- */
+import { classifyWastePhoto } from '../services/scanService';
 
 
 
@@ -36,15 +26,20 @@ import { scanWasteScreenStyles as styles } from '../constants/CommonStyles';
 // WHAT THIS SCREEN DOES
 // The camera screen, the first step of scanning. It asks for camera permission, shows
 // the live camera with a frame to line the item up in, and lets the person take a photo
-// or flip the camera. After a photo is taken it opens the Scan Detail screen.
+// or flip the camera. After the server analyses the photo it opens Scan Detail.
 // ---------------------------------------------------------------------------
 export default function ScanWaste({navigation}) {
   const cameraRef = useRef(null);
+  const captureInProgress = useRef(false);
   const isFocused = useIsFocused();
   const [permission, requestPermission] = useCameraPermissions();
   const [facing, setFacing] = useState('back');
   const [cameraReady, setCameraReady] = useState(false);
   const [capturing, setCapturing] = useState(false);
+
+  useEffect(() => {
+    if (!isFocused) setCameraReady(false);
+  }, [isFocused]);
 
   // Runs when the back arrow is tapped. Goes back to Home.
   function handleBack() {
@@ -61,6 +56,7 @@ export default function ScanWaste({navigation}) {
 
   // Switches between the back camera and the front camera.
   function handleFlip() {
+    setCameraReady(false);
     setFacing((current) => (current === 'back' ? 'front' : 'back'));
   }
 
@@ -68,26 +64,22 @@ export default function ScanWaste({navigation}) {
   // one scan cannot be counted twice, then opens the Scan Detail screen with the photo.
   async function handleCapture() {
 
-    if (!cameraRef.current || !cameraReady || capturing) {
+    if (!cameraRef.current || !cameraReady || captureInProgress.current) {
       return;
     }
 
+    captureInProgress.current = true;
     setCapturing(true);
     try {
       const photo = await cameraRef.current.takePictureAsync({ quality: 0.7 });
 
-      if (!photo || !photo.uri) {
-        Alert.alert('Camera error', 'Could not take the photo. Please try again.');
-        return;
-      }
-
-      // API TODO 1 to 3: upload photo.uri, ask the AI which waste category applies
-      // and create the disposal attempt. Then pass the result on, for example
-      // navigation.navigate('ScanDetail', { photoUri: photo.uri, result }).
-      navigation.navigate('ScanDetail', { photoUri: photo.uri });
+      if (!photo?.uri) throw new Error('Could not take the photo. Please try again.');
+      const result = await classifyWastePhoto(photo);
+      if (navigation.isFocused()) navigation.navigate('ScanDetail', { photoUri: photo.uri, result });
     } catch (error) {
-      Alert.alert('Camera error', 'Could not take the photo. Please try again.');
+      if (navigation.isFocused()) Alert.alert('Scan unsuccessful', error.message || 'Please try again.');
     } finally {
+      captureInProgress.current = false;
       setCapturing(false);
     }
   }
@@ -154,7 +146,7 @@ export default function ScanWaste({navigation}) {
           <View style={styles.headingGroup}>
             <Text accessibilityRole="header" style={styles.headline}>Scan Waste Item</Text>
             <Text style={styles.description}>
-              Point your camera at the waste item to identify the correct bin.
+              {capturing ? 'Analysing your photo…' : 'Photograph one waste item. Avoid including people in the photo.'}
             </Text>
           </View>
         </View>
@@ -181,6 +173,7 @@ export default function ScanWaste({navigation}) {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Take photo"
+            accessibilityState={{ disabled: capturing || !cameraReady, busy: capturing }}
             onPress={handleCapture}
             disabled={capturing || !cameraReady}
             style={({ pressed }) => [
@@ -188,11 +181,14 @@ export default function ScanWaste({navigation}) {
               (capturing || !cameraReady) && styles.disabled,
               pressed && styles.pressed,
             ]}
-          />
+          >
+            {capturing && <ActivityIndicator color="#008F4C" />}
+          </Pressable>
 
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Flip camera"
+            disabled={capturing}
             onPress={handleFlip}
             style={({ pressed }) => [styles.sideButton, pressed && styles.pressed]}
           >
