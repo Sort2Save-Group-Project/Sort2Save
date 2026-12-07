@@ -238,8 +238,8 @@ The QR flow records the disposal and EcoPoints credit in one transaction. The ap
 
 ### AI and demo QR setup
 
-1. Use Alibaba Cloud Model Studio in **Singapore** and confirm that your account has free quota for `qwen3-vl-flash`. Enable **Free Quota Only** in Model Studio if the demo must stop at the quota. [Alibaba Cloud free-quota guide](https://www.alibabacloud.com/help/en/model-studio/new-free-quota)
-2. In the Sort2Save project, add the Singapore key as the Edge Function secret `DASHSCOPE_API_KEY`. Optional `QWEN_BASE_URL` selects your Singapore workspace endpoint. [Supabase function secrets](https://supabase.com/docs/guides/functions/secrets)
+1. In Alibaba Cloud Model Studio **Singapore**, look for `qwen3.8-flash` under **Free quota**. Check that your account has remaining quota and enable **Free Quota Only** for this model before testing. [Alibaba Cloud free quota guide](https://www.alibabacloud.com/help/en/model-studio/new-free-quota)
+2. In Sort2Save's Edge Function secrets, set `DASHSCOPE_API_KEY` to the Singapore key and `QWEN_MODEL` to the exact model ID you confirmed. A model must support image input. The function requires an explicit choice and makes no fallback calls. Optional `QWEN_BASE_URL` selects your Singapore workspace endpoint. [Supabase function secrets](https://supabase.com/docs/guides/functions/secrets)
 3. Apply the `ai_qr_disposal` migration to Sort2Save through the migration workflow, then deploy `sort-waste` with user JWT verification enabled. The migration creates four demo bins and their QR mappings. [Supabase migration workflow](https://supabase.com/docs/guides/local-development/cli-workflows#pushing-to-a-remote-project)
 4. Open [the four QR cards](docs/demo-bin-cards.html) in a browser on a second device or print the page. In the app, log in, photograph one item and scan the recommended card. A correct match earns **10 EcoPoints**, once per successful attempt. A wrong card leaves the attempt open for a retry. The prototype accepts 12 analysis requests per account per hour, and unconfirmed scans expire after 15 minutes.
 

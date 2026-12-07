@@ -29,7 +29,7 @@ export function parseClassification(content: unknown): Classification {
   return { category: result.category, item };
 }
 
-export async function classifyImage(image: string, apiKey: string): Promise<Classification> {
+export async function classifyImage(image: string, apiKey: string, model: string): Promise<Classification> {
   const base = Deno.env.get('QWEN_BASE_URL') || 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1';
   const url = new URL(base);
   const validHost = url.hostname === 'dashscope-intl.aliyuncs.com' || /^[a-z0-9-]+\.ap-southeast-1\.maas\.aliyuncs\.com$/.test(url.hostname);
@@ -44,7 +44,7 @@ export async function classifyImage(image: string, apiKey: string): Promise<Clas
     signal: AbortSignal.timeout(25000),
     redirect: 'error',
     body: JSON.stringify({
-      model: 'qwen3-vl-flash',
+      model,
       enable_thinking: false,
       max_tokens: 200,
       temperature: 0.1,

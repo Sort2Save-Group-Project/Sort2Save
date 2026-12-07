@@ -72,7 +72,8 @@ Deno.serve(async (request) => {
       return json({ message: 'Retake the photo and try again.' }, 400);
     }
     const apiKey = Deno.env.get('DASHSCOPE_API_KEY');
-    if (!apiKey) return json({ message: 'Photo analysis is not configured yet.' }, 503);
+    const model = Deno.env.get('QWEN_MODEL')?.trim();
+    if (!apiKey || !model) return json({ message: 'Photo analysis is not configured yet.' }, 503);
     const { data: attemptId, error: reserveError } = await db.rpc('reserve_disposal_attempt', { p_user_id: user.id });
     if (reserveError) {
       console.error('Disposal reservation failed', reserveError.code);
@@ -81,7 +82,7 @@ Deno.serve(async (request) => {
     if (!attemptId) return json({ message: 'You have reached the hourly photo limit. Try again later.' }, 429);
 
     let result;
-    try { result = await classifyImage(image, apiKey); }
+    try { result = await classifyImage(image, apiKey, model); }
     catch { return json({ message: 'Photo analysis is temporarily unavailable. Please try again.' }, 502); }
     if (result.category === 'reject') return json({ status: 'rejected', reason: result.reason });
 
