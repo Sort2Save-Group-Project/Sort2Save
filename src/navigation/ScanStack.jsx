@@ -7,6 +7,7 @@ import ScanBinQrScreen from "../screens/ScanBinQrScreen";
 import ScanItemFindBins from "../screens/ScanItemFindBins";
 import NfcVerification from "../screens/NfcVerification";
 import NfcVerificationInfo from "../screens/NfcVerificationInfo";
+import NfcResultScreen from "../screens/NfcResultScreen";
 import SuccessScreen from "../screens/SuccessScreen";
 import ErrorScreen from "../screens/ErrorScreen";
 import MyCardScreen from "../screens/MyCardScreen";
@@ -32,6 +33,8 @@ export default function ScanStack() {
         name="NfcVerificationInfo"
         component={NfcVerificationInfo}
       />
+      <Stack.Screen name="NfcSuccess" component={NfcResultScreen} />
+      <Stack.Screen name="NfcFailed" component={NfcResultScreen} />
       <Stack.Screen name="ScanSuccess" component={SuccessScreen} />
       <Stack.Screen name="ScanError" component={ErrorScreen} />
       <Stack.Screen name="MyCard" component={MyCardScreen} />

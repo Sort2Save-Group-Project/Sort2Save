@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CameraView, useCameraPermissions } from 'expo-camera';
+import { Ionicons } from '@expo/vector-icons';
 import { useIsFocused } from '@react-navigation/native';
 import { scanWasteScreenStyles as styles } from '../constants/CommonStyles';
 import { classifyWastePhoto } from '../services/scanService';
@@ -167,7 +168,7 @@ export default function ScanWaste({navigation}) {
             onPress={handleGallery}
             style={({ pressed }) => [styles.sideButton, pressed && styles.pressed]}
           >
-            <Text accessible={false} style={styles.sideIcon}>🖼️</Text>
+            <Ionicons accessible={false} name="image-outline" size={28} color="#FFFFFF" />
           </Pressable>
 
           <Pressable
@@ -192,7 +193,7 @@ export default function ScanWaste({navigation}) {
             onPress={handleFlip}
             style={({ pressed }) => [styles.sideButton, pressed && styles.pressed]}
           >
-            <Text accessible={false} style={styles.sideIcon}>🔄</Text>
+            <Ionicons accessible={false} name="camera-reverse-outline" size={28} color="#FFFFFF" />
           </Pressable>
         </View>
       </SafeAreaView>

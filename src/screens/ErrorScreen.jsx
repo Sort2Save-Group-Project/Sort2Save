@@ -1,165 +1,21 @@
-// IMPORTS
-
-import {
-  ImageBackground,
-  Pressable,
-  ScrollView,
-
-  Text,
-  View,
-} from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { errorScreenStyles as styles } from '../constants/CommonStyles';
-
-
-// DEMO DATA
-// The details on this screen (the item, the bins and the explanation) are typed in for now,
-// so the design can be tested without the backend.
-// Later, the server will check which bin the item went into and send back the real result.
-// A wrong bin never earns points, so the points shown here are always 0.
-
-const result = {
-  item: 'Plastic Bottle',
-  correctCategory: 'Recycling',
-  pointsEarned: 0,
-  wrongBin: { name: 'General Waste', accepts: 'Where the item was placed' },
-  correctBin: { name: 'Recycling', accepts: 'Plastic bottles, cans, clean paper' },
-  why: 'This is a plastic bottle, which can be recycled and turned into new products.',
-};
-
-// Fixed advice (no API needed)
-const tips = [
-  'Check the material of the item (plastic, paper, metal).',
-  'Look at the category icons on the smart bin screen.',
-  'When in doubt, scan the item again for guidance.',
-];
-
-
-
-
-
-
-
-// ---------------------------------------------------------------------------
-// WHAT THIS SCREEN DOES
-// The 'Wrong Bin' screen. It explains that the item went in the wrong bin, shows the
-// correct bin, says why and gives tips for next time. No points are awarded. The
-// content is placeholder text until the server returns the real result.
-// ---------------------------------------------------------------------------
-export default function ErrorScreen({navigation}) {
-
-  // Runs when the back arrow is tapped. Goes back to the start of the scan flow, the
-  // camera.
-  function handleBack() {
-    navigation.popToTop();
-  }
-
-  // Runs when 'View My Rewards' is tapped. Opens the Rewards tab.
-  function handleViewRewards() {
-   
-    navigation.navigate('Rewards');
-  }
-
-  // Runs when 'Scan Another Item' is tapped. Goes back to the camera so the person can
-  // scan another item.
-  function handleScanAnother() {
-
-    navigation.popToTop();
-  }
-
-  return (
-    <ImageBackground
-      source={require('../../assets/images/welcome-background.png')}
-      style={styles.background}
-      resizeMode="cover"
-    >
-      <View pointerEvents="none" style={styles.overlay} />
-
-      <SafeAreaView style={styles.screen}>
-        <ScrollView
-          contentContainerStyle={styles.content}
-          showsVerticalScrollIndicator={false}
-        >
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-            onPress={handleBack}
-            style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-          >
-            <Text accessible={false} style={styles.backIcon}>‹</Text>
-          </Pressable>
-
-          <View style={styles.header}>
-            <View style={styles.errorBadge}>
-              <Text accessible={false} style={styles.errorBadgeText}>✕</Text>
-            </View>
-            <Text accessibilityRole="header" style={styles.headline}>Oops! Wrong Bin</Text>
-            <Text style={styles.description}>
-              This item was placed in the wrong bin. No EcoPoints have been awarded.
-            </Text>
-          </View>
-
-          <View style={styles.detectedCard}>
-            <View style={styles.itemImage}>
-              <Text accessible={false} style={styles.itemImageIcon}>🧴</Text>
-            </View>
-            <View style={styles.detectedText}>
-              <Text style={styles.smallLabel}>Detected Item</Text>
-              <Text style={styles.itemName}>{result.item}</Text>
-              <Text style={styles.smallLabel}>Correct Category</Text>
-              <Text style={styles.categoryName}>{result.correctCategory}</Text>
-            </View>
-            <View style={styles.pointsBox}>
-              <Text style={styles.pointsValue}>{result.pointsEarned}</Text>
-              <Text style={styles.pointsLabel}>EcoPoints</Text>
-            </View>
-          </View>
-
-          <View style={styles.binRow}>
-            <View style={[styles.binCard, styles.binCardWrong]}>
-              <Text style={styles.binTag}>✕ Wrong Bin</Text>
-              <Text style={styles.binName}>{result.wrongBin.name}</Text>
-              <Text style={styles.binText}>{result.wrongBin.accepts}</Text>
-            </View>
-
-            <View style={[styles.binCard, styles.binCardRight]}>
-              <Text style={styles.binTagRight}>✓ Correct Bin</Text>
-              <Text style={styles.binName}>{result.correctBin.name}</Text>
-              <Text style={styles.binText}>{result.correctBin.accepts}</Text>
-            </View>
-          </View>
-
-          <View style={styles.whyCard}>
-            <Text style={styles.cardTitle}>Why?</Text>
-            <Text style={styles.cardText}>{result.why}</Text>
-          </View>
-
-          <View style={styles.tipsCard}>
-            <Text style={styles.cardTitle}>Tips for Next Time</Text>
-            {tips.map((tip) => (
-              <Text key={tip} style={styles.cardText}>• {tip}</Text>
-            ))}
-          </View>
-
-          <View style={styles.spacer} />
-
-          <Pressable
-            accessibilityRole="button"
-            onPress={handleViewRewards}
-            style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
-          >
-            <Text style={styles.primaryButtonText}>View My Rewards</Text>
-          </Pressable>
-
-          <Pressable
-            accessibilityRole="button"
-            onPress={handleScanAnother}
-            style={({ pressed }) => [styles.outlineButton, pressed && styles.pressed]}
-          >
-            <Text style={styles.outlineButtonText}>Scan Another Item</Text>
-          </Pressable>
-        </ScrollView>
-      </SafeAreaView>
-    </ImageBackground>
-  );
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import Svg,{Path,Rect} from 'react-native-svg';
+const result={item:'Plastic Bottle',correctCategory:'Recycling',pointsEarned:0,why:'This is a plastic bottle, which can be recycled and turned into new products.'};
+const tips=['Check the material of the item (plastic, paper, metal).','Look at the category icons on the smart bin screen.','When in doubt, scan the item again for guidance.'];
+function Bottle(){return <Svg width="50" height="70" viewBox="0 0 50 70"><Rect x="17" y="2" width="16" height="10" rx="2" fill="#469ADC"/><Path d="M18 12H32V17Q42 24 42 34V61Q42 67 35 67H15Q8 67 8 61V34Q8 24 18 17Z" fill="#DEEFF8" stroke="#8AB6D1" strokeWidth="2"/><Rect x="9" y="31" width="32" height="20" rx="2" fill="#FFF"/><Path d="M10 40H40" stroke="#C55D70" strokeWidth="5"/><Path d="M14 55L35 59M14 60L35 64" stroke="#A0C7DF" strokeWidth="2"/></Svg>}
+export default function ErrorScreen({navigation}){
+ const back=()=>navigation.popToTop();
+ const rewards=()=>navigation.navigate('Rewards');
+ return <SafeAreaView style={s.screen} edges={['top']}><ScrollView contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
+ <Pressable onPress={back} accessibilityLabel="Go back" style={s.back}><Ionicons name="chevron-back" size={20} color="#78847E"/></Pressable>
+ <View style={s.header}><View style={s.badge}><Ionicons name="close" size={44} color="#FFF"/></View><Text style={s.title}>Oops! Wrong Bin</Text><Text style={s.desc}>This item was placed in the wrong bin. No EcoPoints have been awarded.</Text><Text style={s.preview}>Design preview · example disposal</Text></View>
+ <View style={s.detected}><View style={s.bottle}><Bottle/></View><View style={{flex:1}}><Text style={s.small}>Detected Item</Text><Text style={s.item}>{result.item}</Text><View style={s.category}><MaterialCommunityIcons name="recycle" color="#299CF6" size={22}/><View><Text style={s.small}>Correct Category</Text><Text style={s.blue}>{result.correctCategory}</Text></View></View></View><View style={s.points}><Ionicons name="leaf" size={19} color="#B41616"/><Text style={s.small}>Points Earned</Text><Text style={s.zero}>{result.pointsEarned}</Text><Text style={s.small}>EcoPoints</Text></View></View>
+ <View style={s.binRow}>{[false,true].map(right=><View key={String(right)} style={[s.bin,right&&s.binRight]}><View style={s.binIcon}><MaterialCommunityIcons name={right?'trash-can':'delete'} size={47} color={right?'#159A30':'#333'}/><View style={[s.status,right&&{backgroundColor:'#156C17'}]}><Ionicons name={right?'checkmark':'close'} size={17} color="#FFF"/></View></View><View style={{flex:1}}><Text style={[s.binTitle,right&&{color:'#075638'}]}>{right?'Recycle Bin':'Wrong Bin'}</Text><Text style={s.binText}>{right?'Plastic bottles, cans, clean paper':'General Waste'}</Text></View></View>)}</View>
+ <View style={s.why}><Ionicons name="information-circle" size={23} color="#56A9ED"/><View style={{flex:1}}><Text style={[s.infoTitle,{color:'#07529E'}]}>Why?</Text><Text style={s.infoText}>{result.why}</Text></View></View>
+ <View style={s.tips}><Ionicons name="bulb" size={23} color="#75B84F"/><View style={{flex:1}}><Text style={s.infoTitle}>Tips for Next Time</Text>{tips.map(t=><Text key={t} style={s.infoText}>{t}</Text>)}</View></View>
+ <View style={s.spacer}/><Pressable onPress={rewards} style={s.primary}><Text style={s.primaryText}>View My Rewards</Text></Pressable><Pressable onPress={back} style={s.outline}><Text style={s.outlineText}>Scan Another Item</Text></Pressable>
+ </ScrollView></SafeAreaView>;
 }
+const s=StyleSheet.create({screen:{flex:1,backgroundColor:'#FFF'},content:{flexGrow:1,paddingHorizontal:12,paddingBottom:112},back:{position:'absolute',top:8,left:8,width:28,height:28,borderRadius:15,backgroundColor:'#FFF',alignItems:'center',justifyContent:'center',shadowColor:'#000',shadowOpacity:.14,shadowRadius:4,elevation:2,zIndex:1},header:{alignItems:'center',paddingTop:12,marginBottom:13},badge:{width:57,height:57,borderRadius:30,backgroundColor:'#E94848',alignItems:'center',justifyContent:'center',borderBottomWidth:4,borderBottomColor:'#C83A3A'},title:{fontSize:17,color:'#111',fontWeight:'800',marginTop:8},desc:{fontSize:11,color:'#777',textAlign:'center',maxWidth:270,marginTop:4},preview:{fontSize:9,color:'#9A5A5A',marginTop:4},detected:{backgroundColor:'#FFE2E2',borderRadius:9,padding:6,flexDirection:'row',alignItems:'center',gap:9},bottle:{backgroundColor:'#F1F2EB',borderRadius:5,width:58,height:74,alignItems:'center',justifyContent:'center'},small:{fontSize:8,color:'#6C6868'},item:{fontSize:12,fontWeight:'700',color:'#111'},category:{flexDirection:'row',gap:6,alignItems:'center',marginTop:8},blue:{fontSize:10,color:'#208DE8',fontWeight:'600'},points:{width:64,minHeight:70,borderRadius:7,alignItems:'center',justifyContent:'center',backgroundColor:'#FFC4C4'},zero:{fontSize:19,fontWeight:'700',color:'#B41616'},binRow:{flexDirection:'row',gap:7,marginTop:8},bin:{flex:1,backgroundColor:'#FFE2E2',borderRadius:7,padding:7,flexDirection:'row',alignItems:'center',gap:4,minHeight:85},binRight:{backgroundColor:'#D0F0DA'},binIcon:{width:55,height:65,justifyContent:'center',alignItems:'center',backgroundColor:'#FFF',borderRadius:3},status:{position:'absolute',top:-4,right:-1,width:23,height:23,borderRadius:13,backgroundColor:'#E94848',alignItems:'center',justifyContent:'center'},binTitle:{fontWeight:'700',fontSize:11,color:'#A20A0A'},binText:{fontSize:9,color:'#434743',marginTop:3},why:{flexDirection:'row',gap:7,backgroundColor:'#E5F2FF',marginTop:8,padding:10,borderRadius:7},tips:{flexDirection:'row',gap:7,backgroundColor:'#E4F9EC',padding:10,borderRadius:7,marginTop:8},infoTitle:{fontSize:13,fontWeight:'700',color:'#075638',marginBottom:3},infoText:{fontSize:10,lineHeight:14,color:'#27342B',marginTop:3},spacer:{flexGrow:1,minHeight:24},primary:{backgroundColor:'#008F4C',borderRadius:24,minHeight:44,alignItems:'center',justifyContent:'center',marginHorizontal:15},primaryText:{fontSize:17,fontWeight:'700',color:'#FFF'},outline:{marginTop:9,marginHorizontal:15,minHeight:44,borderRadius:24,borderColor:'#075638',borderWidth:1.5,alignItems:'center',justifyContent:'center'},outlineText:{fontSize:17,fontWeight:'700',color:'#075638'}});

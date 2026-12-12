@@ -100,7 +100,7 @@ export default function LoginScreen({ navigation }) {
     <View style={styles.screen}>
       <StatusBar style="dark" />
       {/* Colour the real status-bar area rather than drawing fake system icons. */}
-      <View style={{ height: insets.top, backgroundColor: '#008F4C' }} />
+      <View style={{ height: insets.top, backgroundColor: '#008A42' }} />
       <ImageBackground
         source={require('../../assets/images/welcome-background.png')}
         resizeMode="cover"
@@ -240,59 +240,36 @@ export default function LoginScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  background: { flex: 1, backgroundColor: '#E4F1E7' },
-  overlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(255,255,255,0.25)' },
-  content: { flexGrow: 1, paddingTop: 12 },
-  backButton: {
-    width: 44, height: 44, borderRadius: 22, backgroundColor: '#FFFFFF',
-    alignItems: 'center', justifyContent: 'center', marginLeft: 2,
-  },
-
-  backArrow: { fontSize: 32, lineHeight: 36, color: '#84928A' },
-  photoSpace: { flexGrow: 1, minHeight: 150 },
-  card: {
-    width: '100%', maxWidth: 480, alignSelf: 'center', paddingHorizontal: 24,
-    paddingTop: 30, paddingBottom: 24, borderRadius: 28,
-    backgroundColor: 'rgba(255,255,255,0.98)',
-  },
-
-  brandRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 7 },
-  brand: { fontSize: 38, fontWeight: '700', color: '#10264D', letterSpacing: -1 },
-  brandGreen: { color: '#008F4C' },
-  tagline: { marginTop: 16, marginBottom: 40, fontSize: 12, lineHeight: 18, textAlign: 'center', color: '#60786D' },
-  field: {
-    minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: '#E0E7E3',
-    backgroundColor: '#F4F7F5', shadowColor: '#256444', shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.08, shadowRadius: 8, elevation: 2,
-  },
-
-  emailInput: { paddingHorizontal: 18, paddingVertical: 14, fontSize: 16, color: '#18332A', marginBottom: 12 },
-  passwordRow: { flexDirection: 'row', alignItems: 'center' },
-  passwordInput: { flex: 1, minWidth: 0, minHeight: 54, paddingLeft: 18, paddingVertical: 14, color: '#18332A', fontSize: 16 },
-  focused: { borderColor: '#008F4C' },
-  eyeButton: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  forgotButton: { alignSelf: 'flex-end', minHeight: 44, justifyContent: 'center', paddingLeft: 12 },
-  link: { fontSize: 13, fontWeight: '600', color: '#008F4C' },
-  primaryButton: {
-    minHeight: 54, paddingHorizontal: 20, paddingVertical: 12, borderRadius: 16,
-    backgroundColor: '#008F4C', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-  },
-
-  primaryText: { flex: 1, fontSize: 16, fontWeight: '600', color: '#FFFFFF' },
-  arrow: { marginLeft: 12, fontSize: 24, color: '#FFFFFF' },
-  divider: { flexDirection: 'row', alignItems: 'center', marginVertical: 24, gap: 18 },
-  line: { flex: 1, height: 1, backgroundColor: '#DADFDA' },
-  orText: { fontSize: 13, fontWeight: '600', color: '#888E89' },
-  googleButton: {
-    minHeight: 54, paddingVertical: 12, paddingHorizontal: 16, borderRadius: 16,
-    borderWidth: 1, borderColor: '#008F4C', backgroundColor: '#F5F8F6',
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 18,
-  },
-
-  googleText: { flexShrink: 1, fontSize: 16, fontWeight: '600', color: '#111111', textAlign: 'center' },
-  footer: { marginTop: 16, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
-  footerText: { fontSize: 12, color: '#60786D' },
-  signUpButton: { minHeight: 44, minWidth: 48, paddingHorizontal: 5, alignItems: 'center', justifyContent: 'center' },
-  pressed: { opacity: 0.7 },
+  screen:{flex:1},
+  background:{flex:1,backgroundColor:'#E4F1E7'},
+  overlay:{position:'absolute',top:0,left:0,right:0,bottom:0,backgroundColor:'rgba(255,255,255,.30)'},
+  content:{flexGrow:1,paddingTop:12},
+  backButton:{width:30,height:30,borderRadius:17,backgroundColor:'#FFFFFF',alignItems:'center',justifyContent:'center',marginLeft:-2,shadowColor:'#000',shadowOpacity:.09,shadowRadius:4,elevation:2},
+  backArrow:{fontSize:25,lineHeight:27,color:'#84928A'},
+  photoSpace:{flexGrow:1,minHeight:110},
+  card:{width:'100%',maxWidth:480,alignSelf:'center',paddingHorizontal:24,paddingTop:29,paddingBottom:28,borderRadius:26,backgroundColor:'rgba(255,255,255,.985)'},
+  brandRow:{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6},
+  brand:{fontSize:37,fontWeight:'800',color:'#10264D',letterSpacing:-1},
+  brandGreen:{color:'#008F4C'},
+  tagline:{marginTop:11,marginBottom:37,fontSize:11,lineHeight:16,textAlign:'center',color:'#60786D'},
+  field:{minHeight:49,borderRadius:14,borderWidth:1,borderColor:'#E0E7E3',backgroundColor:'#F4F7F5',shadowColor:'#256444',shadowOffset:{width:0,height:4},shadowOpacity:.09,shadowRadius:5,elevation:2},
+  emailInput:{paddingHorizontal:18,paddingVertical:12,fontSize:14,color:'#18332A',marginBottom:11},
+  passwordRow:{flexDirection:'row',alignItems:'center'},
+  passwordInput:{flex:1,minWidth:0,minHeight:49,paddingLeft:18,paddingVertical:12,color:'#18332A',fontSize:14},
+  focused:{borderColor:'#008F4C'},
+  eyeButton:{minWidth:44,minHeight:44,alignItems:'center',justifyContent:'center'},
+  forgotButton:{alignSelf:'flex-end',minHeight:37,justifyContent:'center',paddingLeft:12},
+  link:{fontSize:12,fontWeight:'600',color:'#008F4C'},
+  primaryButton:{minHeight:49,paddingHorizontal:20,paddingVertical:10,borderRadius:13,backgroundColor:'#008F4C',flexDirection:'row',alignItems:'center',justifyContent:'space-between'},
+  primaryText:{flex:1,fontSize:15,fontWeight:'600',color:'#FFFFFF'},
+  arrow:{marginLeft:12,fontSize:23,color:'#FFFFFF'},
+  divider:{flexDirection:'row',alignItems:'center',marginTop:23,marginBottom:15,gap:14},
+  line:{flex:1,height:1,backgroundColor:'#DADFDA'},
+  orText:{fontSize:12,fontWeight:'600',color:'#888E89'},
+  googleButton:{minHeight:49,paddingHorizontal:16,borderRadius:13,borderWidth:1,borderColor:'#008F4C',backgroundColor:'#F4F7F5',flexDirection:'row',alignItems:'center',justifyContent:'center',gap:15},
+  googleText:{flexShrink:1,fontSize:14,fontWeight:'600',color:'#111111',textAlign:'center'},
+  footer:{marginTop:10,flexDirection:'row',flexWrap:'wrap',alignItems:'center',justifyContent:'center'},
+  footerText:{fontSize:11,color:'#60786D'},
+  signUpButton:{minHeight:44,minWidth:44,paddingHorizontal:5,alignItems:'center',justifyContent:'center'},
+  pressed:{opacity:.7}
 });

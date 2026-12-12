@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, Button, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
@@ -5,6 +6,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { AuthProvider, useAuth } from './src/context/AuthContext';
 import { authConfigured } from './src/services/supabase';
 import WelcomeScreen from './src/screens/WelcomeScreen';
+import SplashScreen from './src/screens/SplashScreen';
 import SignUpScreen from './src/screens/SignUpScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import ResetPasswordScreen from './src/screens/ResetPasswordScreen';
@@ -14,6 +16,12 @@ const Stack = createNativeStackNavigator();
 
 function RootNavigator() {
   const { session, loading, error, retry } = useAuth();
+  const [splashVisible, setSplashVisible] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => setSplashVisible(false), 1400);
+    return () => clearTimeout(timer);
+  }, []);
+  if (authConfigured && !error && (loading || splashVisible)) return <SplashScreen />;
   if (!authConfigured || loading || error) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', padding: 32, backgroundColor: '#F4F7F5' }}>
