@@ -34,7 +34,20 @@ export default function TabBar({ state, navigation }) {
       canPreventDefault: true,
     });
 
-    if (!focused && !event.defaultPrevented) {
+    if (event.defaultPrevented) return;
+
+    // The Profile icon always opens the profile landing page, even if
+    // My Activity or How It Works was the last screen in its nested stack.
+    if (route.name === 'Profile') {
+      navigation.navigate('Profile', {
+        screen: 'ProfileScreen',
+        initial: false,
+        pop: true,
+      });
+      return;
+    }
+
+    if (!focused) {
       navigation.navigate(route.name);
     }
   }

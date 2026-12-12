@@ -68,7 +68,7 @@ export default function HomeScreen({navigation}) {
 
   // Runs when the round profile button is tapped. Opens the Profile tab.
   function handleProfile() {
-    navigation.navigate('Profile');
+    navigation.navigate('Profile', { screen: 'ProfileScreen', initial: false, pop: true });
   }
   
     // Runs when one of the four round shortcut buttons is tapped. Sends the person to My
@@ -82,7 +82,7 @@ export default function HomeScreen({navigation}) {
       } else if (id === "rewards") {
         navigation.navigate("Rewards");
       } else {
-        navigation.navigate("Profile", { screen: "MyActivity" });
+        navigation.navigate("Profile", { screen: "MyActivity", initial: false });
       }
     }
   // Runs when 'View all' on Nearby Smart Bins is tapped. Opens the Map tab.
@@ -105,7 +105,7 @@ export default function HomeScreen({navigation}) {
   // Runs when 'View all' on Recent Activity is tapped. It is meant to open the full
   // activity history (My Activity).
    function handleViewAllActivity() {
-     navigation.navigate("Profile", { screen: "MyActivity" });
+     navigation.navigate("Profile", { screen: "MyActivity", initial: false });
    }
 
   return (
